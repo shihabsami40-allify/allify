@@ -1313,9 +1313,9 @@ function MarketplacePage() {
       "food-bakery": "🍰", "food-homemade": "🍲", "food-snacks": "🥤",
     } as Record<string, string>)[slug] || "🛍️";
     body = shell("ক্যাটাগরি", <>
-      <div className="-mx-4 overflow-hidden border-y border-[#e9eee9] bg-white sm:mx-0 sm:rounded-xl sm:border">
+      <div className="-mx-4 overflow-hidden border-y border-[#eadffb] bg-white sm:mx-0 sm:rounded-xl sm:border">
         <div className="grid min-h-[calc(100vh-170px)] grid-cols-[104px_minmax(0,1fr)] sm:grid-cols-[190px_minmax(0,1fr)]">
-          <nav aria-label="মূল ক্যাটাগরি" className="max-h-[calc(100vh-170px)] overflow-y-auto border-r border-[#edf0ed] bg-[#f6f7f6]">
+          <nav aria-label="মূল ক্যাটাগরি" className="max-h-[calc(100vh-170px)] overflow-y-auto border-r border-[#f8f3ff] bg-[#faf8ff]">
             {rootCategories.map((category) => {
               const active = activeRoot?.id === category.id;
               return <Link key={category.id} to={"/category" as any}
@@ -1323,7 +1323,7 @@ function MarketplacePage() {
                 aria-current={active ? "page" : undefined}
                 className={"relative flex min-h-[62px] w-full items-center justify-center px-2 py-3 text-center text-[11px] leading-snug transition sm:min-h-[68px] sm:px-3 sm:text-sm " + (active
                   ? "bg-white font-bold text-[#4b08b8]"
-                  : "text-[#58635d] hover:bg-white/80")}>
+                  : "text-[#766b8c] hover:bg-white/80")}>
                 {active && <span className="absolute inset-y-0 left-0 w-[3px] bg-[#f8c51c]" />}
                 <span>{category.name_bn}</span>
               </Link>;
@@ -1335,16 +1335,16 @@ function MarketplacePage() {
               <div className="min-w-0">
                 {activeCategory?.id !== activeRoot?.id && (
                   <Link to={"/category" as any} search={{ rootCategory: activeRoot?.slug } as any}
-                    className="mb-1 inline-flex items-center gap-1 text-[11px] font-medium text-[#718078]">
+                    className="mb-1 inline-flex items-center gap-1 text-[11px] font-medium text-[#766b8c]">
                     <span aria-hidden="true">‹</span> {activeRoot?.name_bn}
                   </Link>
                 )}
-                <h2 className="truncate text-[14px] font-bold text-[#253d32] sm:text-base">
+                <h2 className="truncate text-[14px] font-bold text-[#4b08b8] sm:text-base">
                   {activeCategory?.name_bn || "ক্যাটাগরি"}
                 </h2>
               </div>
               {childCategories.length === 0 && (
-                <span className="shrink-0 text-[10px] text-[#87928b]">
+                <span className="shrink-0 text-[10px] text-[#766b8c]">
                   {categoryProducts.length.toLocaleString("bn-BD")}টি পণ্য
                 </span>
               )}
@@ -1352,16 +1352,16 @@ function MarketplacePage() {
 
             {childCategories.length > 0 ? (
               <>
-                <div className="mb-3 h-px bg-[#f0f2f0]" />
+                <div className="mb-3 h-px bg-[#f8f3ff]" />
                 <div className="grid grid-cols-3 gap-x-2 gap-y-4 sm:grid-cols-4 sm:gap-x-4 sm:gap-y-5">
                   {childCategories.map((category) => (
                     <Link key={category.id} to={"/category" as any}
                       search={{ rootCategory: activeRoot?.slug, category: category.slug } as any}
                       className="group flex min-w-0 flex-col items-center gap-2 rounded-lg px-1 py-1 text-center transition active:scale-[0.97]">
-                      <span aria-hidden="true" className="grid aspect-square w-full max-w-[88px] place-items-center rounded-xl bg-[#f5f7f3] text-[34px] shadow-[inset_0_0_0_1px_#edf0e9] transition group-hover:bg-[#edf4e4] sm:max-w-[104px] sm:text-[40px]">
+                      <span aria-hidden="true" className="grid aspect-square w-full max-w-[88px] place-items-center rounded-xl bg-[#faf8ff] text-[34px] shadow-[inset_0_0_0_1px_#f8f3ff] transition group-hover:bg-[#f8f3ff] sm:max-w-[104px] sm:text-[40px]">
                         {categoryIcon(category.slug)}
                       </span>
-                      <span className="line-clamp-2 min-h-[30px] w-full text-[10px] font-medium leading-[1.45] text-[#4a574f] sm:text-xs">
+                      <span className="line-clamp-2 min-h-[30px] w-full text-[10px] font-medium leading-[1.45] text-[#766b8c] sm:text-xs">
                         {category.name_bn}
                       </span>
                     </Link>
@@ -1373,7 +1373,7 @@ function MarketplacePage() {
                 {categoryProducts.map(productCard)}
               </div>
             ) : (
-              <p className="rounded-lg bg-[#f7f8f6] px-3 py-6 text-center text-xs leading-relaxed text-[#7a857e]">
+              <p className="rounded-lg bg-[#faf8ff] px-3 py-6 text-center text-xs leading-relaxed text-[#766b8c]">
                 এই ক্যাটাগরিতে এখনো কোনো পণ্য যোগ করা হয়নি।
               </p>
             )}
