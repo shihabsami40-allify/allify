@@ -40,7 +40,7 @@ type CategoryGroup = {
 const groups: CategoryGroup[] = [
   { slug: "just-for-you", name: "আপনার জন্য", en: "Just for You", icon: Sparkles, legacy: [], all: true },
   { slug: "women-girls-fashion", name: "নারী ও মেয়েদের ফ্যাশন", en: "Women's & Girls' Fashion", icon: Shirt, legacy: ["clothing", "shoes"] },
-  { slug: "men-boys-fashion", name: "পুরুষ ও ছেলেদের ফ্যাশন", en: "Men's & Boys' Fashion", icon: Heart, legacy: ["men-fashion", "men-clothing", "men-shoes"] },
+  { slug: "men-boys-fashion", name: "পুরুষ ও ছেলেদের ফ্যাশন", en: "Men's & Boys' Fashion", icon: Heart, legacy: ["clothing", "shoes"] },
   { slug: "electronic-accessories", name: "ইলেকট্রনিক অ্যাকসেসরিজ", en: "Electronic Accessories", icon: Headphones, legacy: ["electronics-audio", "mobile"] },
   { slug: "electronics-device", name: "ইলেকট্রনিক ডিভাইস", en: "Electronic Devices", icon: Smartphone, legacy: ["electronics"] },
   { slug: "tv-home-appliances", name: "টিভি ও হোম অ্যাপ্লায়েন্স", en: "TV & Home Appliances", icon: Tv, legacy: ["electronics-tv", "electronics-appliances"] },
