@@ -69,7 +69,7 @@ export function SellerCategoryPicker({
     if (!query) return [];
 
     const normalize = (value: string) =>
-      value.toLocaleLowerCase().replace(/[’']/g, "").replace(/[-_]+/g, " ").replace(/\\s+/g, " ").trim();
+      value.toLocaleLowerCase().replace(/[’']/g, "").replace(/[-_]+/g, " ").replace(/\s+/g, " ").trim();
     const normalizedQuery = normalize(query);
 
     return categories
