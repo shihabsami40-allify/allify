@@ -119,7 +119,7 @@ function Index() {
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-3.5 md:gap-6 md:px-6">
           <a href="/" aria-label="ALLIFY হোম" className="flex shrink-0 items-center gap-2">
             <img src="/allify-logo.svg" alt="ALLIFY" className="h-10 w-10 rounded-lg object-contain md:h-12 md:w-12" />
-            <span className="leading-none"><strong className="block text-[22px] font-black tracking-[.07em] text-[#4b08b8] md:text-[25px]">ALLIFY</strong><small className="mt-1 block text-[8px] font-semibold tracking-[.14em] text-[#766b8c]">ONE MARKETPLACE</small></span>
+            <span className="leading-none"><strong className="block text-[22px] font-black tracking-[.07em] text-[#4b08b8] md:text-[25px]">ALLIFY</strong><small className="mt-1 block text-[8px] font-semibold tracking-[.14em] text-[#766b8c]">YOUR LOCAL MARKETPLACE</small></span>
           </a>
           <form action="/search" className="order-3 flex w-full flex-1 rounded-2xl border p-1.5 shadow-sm md:order-none md:min-w-0" style={{ background: "#faf8ff", borderColor: "#eadffb" }}>
             <input name="q" value={search} onChange={(e) => setSearch(e.target.value)} aria-label="পণ্য খুঁজুন" placeholder="পণ্য, দোকান বা ক্যাটাগরি খুঁজুন..." className="min-w-0 flex-1 bg-transparent px-3 text-sm outline-none placeholder:text-[#a49ab3]" />
