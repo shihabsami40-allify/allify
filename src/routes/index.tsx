@@ -151,7 +151,7 @@ function Index() {
             <div className="relative grid h-56 w-56 place-items-center rounded-full border border-white/20 bg-white/[0.035] shadow-[0_0_70px_rgba(217,243,106,.10)] md:h-64 md:w-64" style={{ borderColor: "rgba(216,239,224,.28)" }}>
               <div className="absolute inset-5 rounded-full border border-dashed" style={{ borderColor: "rgba(216,239,224,.35)" }} />
               <div className="absolute inset-10 rounded-full border" style={{ borderColor: "rgba(216,239,224,.25)" }} />
-              <div className="z-10 grid h-28 w-28 place-items-center rounded-[28px] border-4 border-white/20 text-5xl font-black shadow-2xl md:h-32 md:w-32" style={{ background: "linear-gradient(145deg,#e7ff8a,#c5e64f)", color: "#4b08b8" }}>A</div>
+              <div className="z-10 grid h-28 w-28 place-items-center rounded-[28px] border-4 border-white/20 text-5xl font-black shadow-2xl md:h-32 md:w-32" style={{ background: "linear-gradient(145deg,#ffe477,#f8c51c)", color: "#4b08b8" }}>A</div>
               <span className="absolute -right-5 top-8 rounded-xl border border-white/60 bg-white px-3.5 py-2.5 text-[11px] font-extrabold shadow-xl" style={{ color: "#4b08b8" }}>🏬 স্থানীয় দোকান</span>
               <span className="absolute -bottom-2 -left-6 rounded-xl border border-white/60 bg-white px-3.5 py-2.5 text-[11px] font-extrabold shadow-xl" style={{ color: "#4b08b8" }}>🛍️ সহজ অনলাইন অর্ডার</span><span className="absolute -left-5 top-1/2 -translate-y-1/2 rounded-xl bg-[#f8c51c] px-3 py-2 text-[11px] font-extrabold shadow-xl" style={{ color: "#4b08b8" }}>⌚ পছন্দের পণ্য</span>
             </div>
@@ -217,7 +217,7 @@ function Index() {
         <a href="/account" className="flex min-h-14 flex-col items-center justify-center gap-0.5 text-[10px]" style={{ color: "#766b8c" }}><span aria-hidden="true" className="text-lg leading-5">♙</span><span>অ্যাকাউন্ট</span></a>
 
       </nav>
-      {toast && <div role="status" className="fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-xl px-5 py-3 text-sm text-white shadow-xl" style={{ background: "#0e2e27" }}>{toast}</div>}
+      {toast && <div role="status" className="fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-xl px-5 py-3 text-sm text-white shadow-xl" style={{ background: "#35077d" }}>{toast}</div>}
     </div>
   );
 }
