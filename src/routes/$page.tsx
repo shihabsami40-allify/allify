@@ -630,6 +630,11 @@ function MarketplacePage() {
       if ((form.description || "").length > 3000) throw new Error("পণ্যের বিবরণ সর্বোচ্চ ৩০০০ অক্ষরের হতে হবে।");
       const productNumbers = validateSellerProductNumbers(form.price, form.stock || 0, form.compare_price);
       if (!productNumbers.ok) throw new Error(productNumbers.error);
+      const selectedCategory = categories.find((category) => category.id === form.category_id);
+      if (!selectedCategory) throw new Error("মূল ক্যাটাগরি ও সাব-ক্যাটাগরি নির্বাচন করুন।");
+      if (categories.some((category) => category.parent_id === selectedCategory.id)) {
+        throw new Error("এই ক্যাটাগরির অধীনে আরও সাব-ক্যাটাগরি আছে। অনুগ্রহ করে সবচেয়ে নির্দিষ্ট সাব-ক্যাটাগরিটি নির্বাচন করুন।");
+      }
       const slug = ("product-" + Date.now()).toLowerCase();
       phase = "পণ্যের তথ্য সংরক্ষণ";
       setMessage("পণ্যের তথ্য সংরক্ষণ হচ্ছে…");
@@ -771,7 +776,14 @@ function MarketplacePage() {
       if(description.length>3000){setError("পণ্যের বিবরণ সর্বোচ্চ ৩০০০ অক্ষরের হতে হবে।");return;}
       safeValues.description=description||null;
     }
-    if ("category_id" in values) safeValues.category_id=values.category_id||null;
+    if ("category_id" in values) {
+      const selectedCategory = categories.find((category) => category.id === values.category_id);
+      if (!selectedCategory || categories.some((category) => category.parent_id === selectedCategory.id)) {
+        setError("মূল ক্যাটাগরি ও সবচেয়ে নির্দিষ্ট সাব-ক্যাটাগরি নির্বাচন করুন।");
+        return;
+      }
+      safeValues.category_id=selectedCategory.id;
+    }
     if ("price" in values || "stock" in values || "compare_price" in values) {
       const productNumbers = validateSellerProductNumbers(
         "price" in values ? values.price : (sellerProducts.find(p=>p.id===id)?.price ?? 1),
