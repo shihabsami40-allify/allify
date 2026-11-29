@@ -419,7 +419,7 @@ function MarketplacePage() {
     const matchingCategoryIds = selectedCategory
       ? [selectedCategory.id, ...collectDescendants(selectedCategory.id)]
       : [];
-    const normalize = (value: string) => value.toLocaleLowerCase().replace(/[-_]+/g, " ").replace(/\\s+/g, " ").trim();
+    const normalize = (value: string) => value.toLocaleLowerCase().replace(/[-_]+/g, " ").replace(/\s+/g, " ").trim();
     return products.filter(p => {
       const category = categories.find(c => c.id === p.category_id);
       const searchableText = [
@@ -1293,9 +1293,9 @@ function MarketplacePage() {
   const shell = (title:string, children:any) => <div className={"mx-auto "+(title==="অ্যাডমিন প্যানেল"?"w-full max-w-[1600px] px-3 sm:px-5 lg:px-8":"max-w-6xl px-4")+" py-7"}><div className="mb-5 flex flex-wrap items-center justify-between gap-3"><div><p className="text-xs text-muted-foreground"><Link to="/" className="font-black tracking-wide" style={{color:"#4b08b8"}}>ALLI<span style={{color:"#f8c51c"}}>F</span>Y</Link> / {title}</p><h1 className="mt-1 text-2xl font-bold">{title}</h1></div><Link to={"/cart" as any} className={secondary}>কার্ট ({cart.reduce((n,x)=>n+x.quantity,0).toLocaleString("bn-BD")})</Link></div>{message&&<p role="status" aria-live="polite" className="mb-4 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800">{message}</p>}{error&&<p role="alert" aria-live="assertive" className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p>}{children}</div>;
 
   let body:any;
-  if (page === "search") {
+  if (page === "search" || page === "market") {
     const q = queryValue("q", searchStr).trim();
-    body = shell("সার্চ ফলাফল", <>
+    body = shell(page === "search" ? "সার্চ ফলাফল" : "সব পণ্য", <>
       <form action="/search" method="get" className="mb-5 flex gap-2">
         <input name="q" defaultValue={q} aria-label="পণ্য খুঁজুন" placeholder="পণ্যের নাম, দোকান বা ক্যাটাগরি লিখুন..." className={field+" min-w-0 flex-1"} />
         <button className={primary}>খুঁজুন</button>
