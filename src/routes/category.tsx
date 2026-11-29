@@ -295,7 +295,7 @@ function CategoryPage() {
                   </div>
                 </article>)}
               </div>
-              {!filteredProducts.length && <p className="rounded-lg bg-[#fafafa] p-4 text-center text-xs text-[#888]">এই ক্যাটাগরিতে এখনো কোনো পণ্য যোগ করা হয়নি।</p>}
+              {!productsLoading && !filteredProducts.length && <p className="rounded-lg bg-[#fafafa] p-4 text-center text-xs text-[#888]">এই ক্যাটাগরিতে এখনো কোনো পণ্য যোগ করা হয়নি।</p>}
             </section>}
           </section>
         </main>}
