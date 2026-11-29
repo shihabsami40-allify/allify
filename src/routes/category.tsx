@@ -115,8 +115,10 @@ function CategoryPage() {
       const nested = children.some((child) => categories.some((item) => item.parent_id === child.id));
       if (nested) {
         for (const child of children) {
-          // A second-level category is itself selectable; do not force users into another subcategory level.
-          result.push({ id: child.id, title: child.name_bn, cards: [], category: child });
+          // Keep the same hierarchy as Product Add: a second-level category is selectable,
+          // and its own children are available as the next precise category choice.
+          const exactChildren = categories.filter((item) => item.parent_id === child.id);
+          result.push({ id: child.id, title: child.name_bn, cards: exactChildren, category: child });
         }
       } else if (children.length) {
         result.push({ id: root.id, title: root.name_bn, cards: children });
@@ -141,19 +143,10 @@ function CategoryPage() {
 
   const filteredProducts = useMemo(() => {
     const selected = categories.find((category) => category.slug === selectedCategory);
-    const selectedIds = new Set<string>();
-    if (selected) {
-      const queue = [selected.id];
-      while (queue.length) {
-        const id = queue.shift()!;
-        if (selectedIds.has(id)) continue;
-        selectedIds.add(id);
-        for (const item of categories) if (item.parent_id === id) queue.push(item.id);
-      }
-    }
     return products.filter((product) => {
       if (!product.category_id || !visibleIds.has(product.category_id)) return false;
-      return !selected || selectedIds.has(product.category_id);
+      // Match the exact category selected by the seller in Product Add.
+      return !selected || product.category_id === selected.id;
     });
   }, [categories, products, selectedCategory, visibleIds]);
 
@@ -188,15 +181,7 @@ function CategoryPage() {
     params.delete("darazCategory");
     window.history.replaceState({}, "", "/category?" + params.toString());
 
-    // Fetch products assigned to this category and all its descendants, not just the initial homepage batch.
-    const selectedIds = new Set<string>();
-    const queue = [category.id];
-    while (queue.length) {
-      const id = queue.shift()!;
-      if (selectedIds.has(id)) continue;
-      selectedIds.add(id);
-      for (const item of categories) if (item.parent_id === id) queue.push(item.id);
-    }
+    // Use the exact category_id saved by Product Add; do not mix in child categories.
     setProductsLoading(true);
     try {
       const { data, error: productError } = await supabase
@@ -204,7 +189,7 @@ function CategoryPage() {
         .select("id,slug,title_bn,price,compare_price,stock,category_id,product_images(url,sort_order),seller_stores!inner(name,slug,is_demo,status)")
         .eq("status", "active")
         .eq("seller_stores.status", "active")
-        .in("category_id", [...selectedIds])
+        .eq("category_id", category.id)
         .order("sold_count", { ascending: false })
         .limit(100);
       if (productError) throw productError;
@@ -263,7 +248,7 @@ function CategoryPage() {
                     <span className="line-clamp-2 text-xs font-bold text-[#333039] sm:text-sm">{group.title}</span>
                     {group.category ? <ChevronRight size={17} className="shrink-0 text-[#77717d]" /> : expanded ? <ChevronDown size={17} className="shrink-0 text-[#77717d]" /> : <ChevronRight size={17} className="shrink-0 text-[#77717d]" />}
                   </button>
-                  {expanded && !group.category && <div className="grid grid-cols-3 gap-x-1.5 gap-y-3 border-t border-[#f0f0f0] px-1.5 py-3 sm:gap-x-3 sm:px-3">
+                  {(expanded && !group.category || group.category && group.cards.length > 0) && <div className="grid grid-cols-3 gap-x-1.5 gap-y-3 border-t border-[#f0f0f0] px-1.5 py-3 sm:gap-x-3 sm:px-3">
                     {group.cards.map((category) => <button key={category.id} type="button" onClick={() => chooseSubcategory(category)} className={"flex min-w-0 flex-col items-center rounded-lg p-1 text-center transition hover:bg-[#faf7ff] " + (selectedCategory === category.slug ? "bg-[#f6efff] ring-1 ring-[#d7c1f3]" : "")}>
                       <span className="grid aspect-square w-full max-w-[92px] place-items-center rounded-md bg-[#f5f5f5] text-[#8a8490]">
                         <ShoppingBasket size={27} strokeWidth={1.35} />
