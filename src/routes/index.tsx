@@ -147,13 +147,14 @@ function Index() {
             <p className="mt-2 max-w-xl text-[12px] leading-5 md:mt-4 md:text-base md:leading-8" style={{ color: "#eee5fb" }}>চট্টগ্রামের পরিচিত দোকান ও পছন্দের পণ্য—সব এক জায়গায়। সহজে পণ্য খুঁজুন, অর্ডার করুন এবং স্থানীয় ব্যবসার সঙ্গে যুক্ত থাকুন।</p>
             <div className="mt-3 flex flex-wrap items-center gap-2 md:mt-6 md:gap-3"><a href="/market" className="inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-extrabold md:gap-3 md:rounded-xl md:px-5 md:py-3.5 md:text-sm shadow-[0_10px_28px_rgba(217,243,106,.22)] transition hover:-translate-y-0.5" style={{ background: "#f8c51c", color: "#35105f" }}>কেনাকাটা শুরু করুন <span aria-hidden="true">↗</span></a><a href="/seller" className="inline-flex items-center rounded-lg border border-white/25 bg-white/[0.07] px-3 py-2.5 text-[10px] font-bold md:rounded-xl md:px-4 md:py-3.5 md:text-xs text-white transition hover:bg-white/15">বিক্রেতা হোন</a></div>
           </div>
-          <div className="relative mt-8 hidden min-h-[205px] items-center justify-center md:mt-0 md:flex md:min-h-[300px]">
-            <div className="relative grid h-56 w-56 place-items-center rounded-full border border-white/20 bg-white/[0.035] shadow-[0_0_70px_rgba(217,243,106,.10)] md:h-64 md:w-64" style={{ borderColor: "rgba(216,239,224,.28)" }}>
-              <div className="absolute inset-5 rounded-full border border-dashed" style={{ borderColor: "rgba(216,239,224,.35)" }} />
-              <div className="absolute inset-10 rounded-full border" style={{ borderColor: "rgba(216,239,224,.25)" }} />
-              <div className="z-10 grid h-28 w-28 place-items-center rounded-[28px] border-4 border-white/20 text-5xl font-black shadow-2xl md:h-32 md:w-32" style={{ background: "linear-gradient(145deg,#ffe477,#f8c51c)", color: "#4b08b8" }}>A</div>
-              <span className="absolute -right-5 top-8 rounded-xl border border-white/60 bg-white px-3.5 py-2.5 text-[11px] font-extrabold shadow-xl" style={{ color: "#4b08b8" }}>🏬 স্থানীয় দোকান</span>
-              <span className="absolute -bottom-2 -left-6 rounded-xl border border-white/60 bg-white px-3.5 py-2.5 text-[11px] font-extrabold shadow-xl" style={{ color: "#4b08b8" }}>🛍️ সহজ অনলাইন অর্ডার</span><span className="absolute -left-5 top-1/2 -translate-y-1/2 rounded-xl bg-[#f8c51c] px-3 py-2 text-[11px] font-extrabold shadow-xl" style={{ color: "#4b08b8" }}>⌚ পছন্দের পণ্য</span>
+          <div className="relative mt-5 flex min-h-[210px] w-full items-center justify-center md:mt-0 md:min-h-[300px]">
+            <div className="relative grid h-44 w-44 shrink-0 place-items-center rounded-full border border-white/20 bg-white/[0.035] shadow-[0_0_70px_rgba(217,243,106,.10)] md:h-64 md:w-64" style={{ borderColor: "rgba(216,239,224,.28)" }}>
+              <div className="absolute inset-4 rounded-full border border-dashed md:inset-5" style={{ borderColor: "rgba(216,239,224,.35)" }} />
+              <div className="absolute inset-8 rounded-full border md:inset-10" style={{ borderColor: "rgba(216,239,224,.25)" }} />
+              <div className="z-10 grid h-24 w-24 place-items-center rounded-[24px] border-4 border-white/20 text-5xl font-black shadow-2xl md:h-32 md:w-32 md:rounded-[28px]" style={{ background: "linear-gradient(145deg,#ffe477,#f8c51c)", color: "#4b08b8" }}>A</div>
+              <span className="absolute right-0 top-5 rounded-xl border border-white/60 bg-white px-2.5 py-2 text-[10px] font-extrabold shadow-xl sm:px-3.5 sm:text-[11px] md:-right-5 md:top-8 md:px-3.5 md:py-2.5" style={{ color: "#4b08b8" }}>🏬 স্থানীয় দোকান</span>
+              <span className="absolute bottom-0 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-xl border border-white/60 bg-white px-2.5 py-2 text-[10px] font-extrabold shadow-xl sm:px-3.5 sm:text-[11px] md:-bottom-2 md:-left-6 md:translate-x-0 md:px-3.5 md:py-2.5" style={{ color: "#4b08b8" }}>🛍️ সহজ অনলাইন অর্ডার</span>
+              <span className="absolute left-0 top-1/2 -translate-y-1/2 rounded-xl bg-[#f8c51c] px-2.5 py-2 text-[10px] font-extrabold shadow-xl sm:px-3 sm:text-[11px] md:-left-5 md:px-3 md:py-2" style={{ color: "#4b08b8" }}>⌚ পছন্দের পণ্য</span>
             </div>
           </div>
         </section>
