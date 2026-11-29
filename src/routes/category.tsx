@@ -130,7 +130,7 @@ function CategoryPage() {
     <div className="min-h-screen bg-[#faf8ff] pb-8 text-[#211532]">
       <header className="border-b border-[#eadffb] bg-white px-4 py-4">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
-          <a href="/" aria-label="ALLIFY হোম" className="flex shrink-0 items-center gap-2"><img src="/allify-logo.svg" alt="ALLIFY লোগো" className="h-11 w-11 rounded-xl object-contain sm:h-12 sm:w-12" /><span className="leading-none"><strong className="block text-[22px] font-black tracking-[.07em] text-[#4b08b8] sm:text-[25px]">ALLIFY</strong><small className="mt-1 block text-[8px] font-semibold tracking-[.14em] text-[#766b8c]">ONE MARKETPLACE</small></span></a>
+          <a href="/" aria-label="ALLIFY হোম" className="flex shrink-0 items-center gap-2"><img src="/allify-logo.svg" alt="ALLIFY লোগো" className="h-11 w-11 rounded-xl object-contain sm:h-12 sm:w-12" /><span className="leading-none"><strong className="block text-[22px] font-black tracking-[.07em] text-[#4b08b8] sm:text-[25px]">ALLIFY</strong><small className="mt-1 block text-[8px] font-semibold tracking-[.14em] text-[#766b8c]">YOUR LOCAL MARKETPLACE</small></span></a>
           <a href="/cart" className="rounded-lg border border-[#e5d5fb] px-3 py-2 text-xs font-bold text-[#4b08b8]">🛒 কার্ট</a>
         </div>
       </header>
