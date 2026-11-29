@@ -205,7 +205,7 @@ function MarketplacePage() {
             ? supabase.from("categories").select("id,slug,name_bn,name_en,sort_order,parent_id").order("sort_order")
             : Promise.resolve({ data: [] as any[] }),
           needsProducts
-            ? supabase.from("products").select("id,slug,title_bn,title_en,description,price,compare_price,stock,category_id,product_images(id,url,sort_order),seller_stores!inner(id,name,slug,area,logo_url,banner_url,is_demo,status)").eq("status","active").eq("seller_stores.status","active").order("sold_count",{ascending:false}).limit(48)
+            ? supabase.from("products").select("id,slug,title_bn,title_en,description,price,compare_price,stock,category_id,product_images(id,url,sort_order),seller_stores!inner(id,name,slug,area,logo_url,banner_url,is_demo,status)").eq("status","active").eq("seller_stores.status","active").order("sold_count",{ascending:false})
             : Promise.resolve({ data: [] as any[] }),
           needsAreas
             ? supabase.from("delivery_areas").select("name_bn,name_en").eq("active",true).order("sort_order")
@@ -411,7 +411,7 @@ function MarketplacePage() {
   const selected = useMemo(() => page === "product" ? detailProduct : undefined, [page, detailProduct]);
 
   const filtered = useMemo(() => {
-    const q = queryValue("q", searchStr).toLowerCase();
+    const q = queryValue("q", searchStr).trim().toLocaleLowerCase();
     const cat = queryValue("category", searchStr);
     const selectedCategory = categories.find(c => c.slug === cat);
     const collectDescendants = (parentId: string): string[] =>
@@ -419,8 +419,20 @@ function MarketplacePage() {
     const matchingCategoryIds = selectedCategory
       ? [selectedCategory.id, ...collectDescendants(selectedCategory.id)]
       : [];
-    return products.filter(p => (!q || (p.title_bn + " " + (p.title_en || "")).toLowerCase().includes(q)) &&
-      (!cat || matchingCategoryIds.includes(p.category_id || "")));
+    const normalize = (value: string) => value.toLocaleLowerCase().replace(/[-_]+/g, " ").replace(/\s+/g, " ").trim();
+    return products.filter(p => {
+      const category = categories.find(c => c.id === p.category_id);
+      const searchableText = [
+        p.title_bn,
+        p.title_en || "",
+        p.seller_stores?.name || "",
+        category?.name_bn || "",
+        category?.name_en || "",
+        category?.slug || "",
+      ].map(normalize).join(" ");
+      return (!q || searchableText.includes(normalize(q))) &&
+        (!cat || matchingCategoryIds.includes(p.category_id || ""));
+    });
   }, [products,categories,page,searchStr]);
 
   const syncPendingSellerApplication = async (authUser: any) => {
@@ -1281,7 +1293,28 @@ function MarketplacePage() {
   const shell = (title:string, children:any) => <div className={"mx-auto "+(title==="অ্যাডমিন প্যানেল"?"w-full max-w-[1600px] px-3 sm:px-5 lg:px-8":"max-w-6xl px-4")+" py-7"}><div className="mb-5 flex flex-wrap items-center justify-between gap-3"><div><p className="text-xs text-muted-foreground"><Link to="/" className="font-black tracking-wide" style={{color:"#4b08b8"}}>ALLI<span style={{color:"#f8c51c"}}>F</span>Y</Link> / {title}</p><h1 className="mt-1 text-2xl font-bold">{title}</h1></div><Link to={"/cart" as any} className={secondary}>কার্ট ({cart.reduce((n,x)=>n+x.quantity,0).toLocaleString("bn-BD")})</Link></div>{message&&<p role="status" aria-live="polite" className="mb-4 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800">{message}</p>}{error&&<p role="alert" aria-live="assertive" className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p>}{children}</div>;
 
   let body:any;
-  if (page === "category") {
+  if (page === "search" || page === "market") {
+    const q = queryValue("q", searchStr).trim();
+    body = shell(page === "search" ? "সার্চ ফলাফল" : "সব পণ্য", <>
+      <form action="/search" method="get" className="mb-5 flex gap-2">
+        <input name="q" defaultValue={q} aria-label="পণ্য খুঁজুন" placeholder="পণ্যের নাম, দোকান বা ক্যাটাগরি লিখুন..." className={field+" min-w-0 flex-1"} />
+        <button className={primary}>খুঁজুন</button>
+      </form>
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+        <p className="text-sm text-muted-foreground">{q ? "“"+q+"” এর জন্য "+filtered.length.toLocaleString("bn-BD")+"টি পণ্য" : filtered.length.toLocaleString("bn-BD")+"টি সক্রিয় পণ্য"}</p>
+        <Link to={"/market" as any} className={linkClass}>সব পণ্য দেখুন</Link>
+      </div>
+      {filtered.length ? (
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">{filtered.map(productCard)}</div>
+      ) : (
+        <div className={panel+" py-10 text-center"}>
+          <p className="font-semibold">কোনো পণ্য পাওয়া যায়নি।</p>
+          <p className="mt-2 text-sm text-muted-foreground">পণ্যের বাংলা বা ইংরেজি নাম, দোকানের নাম অথবা ক্যাটাগরি দিয়ে আবার খুঁজুন।</p>
+          <Link to={"/market" as any} className={primary+" mt-4 inline-block"}>সব পণ্য দেখুন</Link>
+        </div>
+      )}
+    </>);
+  } else if (page === "category") {
     // Daraz-inspired mobile category browser: fixed left category rail and visual subcategory tiles.
     const rootCategories = categories.filter((category) => !category.parent_id);
     const requestedCategory = categories.find((category) => category.slug === queryValue("category", searchStr));
