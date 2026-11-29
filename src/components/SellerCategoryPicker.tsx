@@ -58,14 +58,14 @@ export function SellerCategoryPicker({
     }
     const path = getCategoryPath(categories, value);
     const root = path[0];
-    const matchingGroup = categoryGroups.find((group) => root && group.legacy.includes(root.slug));
+    const matchingGroup = categoryGroups.find((group) => root && group.legacy.some((slug) => slug === root.slug));
     if (matchingGroup) setGroupSlug(matchingGroup.slug);
     setPathIds(path.map((category) => category.id));
   }, [categories, value]);
 
   const activeGroup = categoryGroups.find((group) => group.slug === groupSlug);
   const rootOptions = useMemo(
-    () => categories.filter((category) => !category.parent_id && !!activeGroup?.legacy.includes(category.slug)),
+    () => categories.filter((category) => !category.parent_id && !!activeGroup?.legacy.some((slug) => slug === category.slug)),
     [categories, activeGroup],
   );
 
