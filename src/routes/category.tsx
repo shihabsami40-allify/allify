@@ -62,6 +62,7 @@ function CategoryPage() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [loading, setLoading] = useState(true);
+  const [productsLoading, setProductsLoading] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -108,14 +109,14 @@ function CategoryPage() {
     [categories, activeGroup],
   );
   const accordionGroups = useMemo(() => {
-    const result: { id: string; title: string; cards: Category[] }[] = [];
+    const result: { id: string; title: string; cards: Category[]; category?: Category }[] = [];
     for (const root of rootCategories) {
       const children = categories.filter((item) => item.parent_id === root.id);
       const nested = children.some((child) => categories.some((item) => item.parent_id === child.id));
       if (nested) {
         for (const child of children) {
-          const cards = categories.filter((item) => item.parent_id === child.id);
-          result.push({ id: child.id, title: child.name_bn, cards: cards.length ? cards : [child] });
+          // A second-level category is itself selectable; do not force users into another subcategory level.
+          result.push({ id: child.id, title: child.name_bn, cards: [], category: child });
         }
       } else if (children.length) {
         result.push({ id: root.id, title: root.name_bn, cards: children });
@@ -180,12 +181,40 @@ function CategoryPage() {
     setOpenGroups(firstChild ? [firstChild.id] : roots[0] ? [roots[0].id] : []);
   };
 
-  const chooseSubcategory = (category: Category) => {
+  const chooseSubcategory = async (category: Category) => {
     setSelectedCategory(category.slug);
     const params = new URLSearchParams(window.location.search);
     params.set("category", category.slug);
     params.delete("darazCategory");
     window.history.replaceState({}, "", "/category?" + params.toString());
+
+    // Fetch products assigned to this category and all its descendants, not just the initial homepage batch.
+    const selectedIds = new Set<string>();
+    const queue = [category.id];
+    while (queue.length) {
+      const id = queue.shift()!;
+      if (selectedIds.has(id)) continue;
+      selectedIds.add(id);
+      for (const item of categories) if (item.parent_id === id) queue.push(item.id);
+    }
+    setProductsLoading(true);
+    try {
+      const { data, error: productError } = await supabase
+        .from("products")
+        .select("id,slug,title_bn,price,compare_price,stock,category_id,product_images(url,sort_order),seller_stores!inner(name,slug,is_demo,status)")
+        .eq("status", "active")
+        .eq("seller_stores.status", "active")
+        .in("category_id", [...selectedIds])
+        .order("sold_count", { ascending: false })
+        .limit(100);
+      if (productError) throw productError;
+      setProducts((data ?? []) as Product[]);
+    } catch (e) {
+      console.error("Category products could not be loaded", e);
+      setProducts([]);
+    } finally {
+      setProductsLoading(false);
+    }
   };
 
   return (
@@ -230,11 +259,11 @@ function CategoryPage() {
               {visibleGroups.map((group) => {
                 const expanded = openGroups.includes(group.id);
                 return <section key={group.id} className="overflow-hidden rounded-md border border-[#eeeeee] bg-white">
-                  <button type="button" onClick={() => setOpenGroups((current) => expanded ? current.filter((id) => id !== group.id) : [...current, group.id])} aria-expanded={expanded} className="flex min-h-11 w-full items-center justify-between gap-2 bg-[#fafafa] px-3 py-2.5 text-left">
+                  <button type="button" onClick={() => group.category ? chooseSubcategory(group.category) : setOpenGroups((current) => expanded ? current.filter((id) => id !== group.id) : [...current, group.id])} aria-expanded={group.category ? undefined : expanded} className={"flex min-h-11 w-full items-center justify-between gap-2 px-3 py-2.5 text-left " + (selectedCategory === group.category?.slug ? "bg-[#f6efff]" : "bg-[#fafafa]")}>
                     <span className="line-clamp-2 text-xs font-bold text-[#333039] sm:text-sm">{group.title}</span>
-                    {expanded ? <ChevronDown size={17} className="shrink-0 text-[#77717d]" /> : <ChevronRight size={17} className="shrink-0 text-[#77717d]" />}
+                    {group.category ? <ChevronRight size={17} className="shrink-0 text-[#77717d]" /> : expanded ? <ChevronDown size={17} className="shrink-0 text-[#77717d]" /> : <ChevronRight size={17} className="shrink-0 text-[#77717d]" />}
                   </button>
-                  {expanded && <div className="grid grid-cols-3 gap-x-1.5 gap-y-3 border-t border-[#f0f0f0] px-1.5 py-3 sm:gap-x-3 sm:px-3">
+                  {expanded && !group.category && <div className="grid grid-cols-3 gap-x-1.5 gap-y-3 border-t border-[#f0f0f0] px-1.5 py-3 sm:gap-x-3 sm:px-3">
                     {group.cards.map((category) => <button key={category.id} type="button" onClick={() => chooseSubcategory(category)} className={"flex min-w-0 flex-col items-center rounded-lg p-1 text-center transition hover:bg-[#faf7ff] " + (selectedCategory === category.slug ? "bg-[#f6efff] ring-1 ring-[#d7c1f3]" : "")}>
                       <span className="grid aspect-square w-full max-w-[92px] place-items-center rounded-md bg-[#f5f5f5] text-[#8a8490]">
                         <ShoppingBasket size={27} strokeWidth={1.35} />
@@ -252,7 +281,7 @@ function CategoryPage() {
                 <button type="button" onClick={() => { setSelectedCategory(""); const params = new URLSearchParams(window.location.search); params.delete("category"); window.history.replaceState({}, "", "/category" + (params.size ? "?" + params.toString() : "")); }} className="text-[10px] font-semibold text-[#5b16b9] underline">সব দেখুন</button>
               </div>
               <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
-                {filteredProducts.map((product) => <article key={product.id} className="overflow-hidden rounded-lg border border-[#eeeeee] bg-white">
+                {productsLoading ? <p className="col-span-full rounded-lg bg-[#fafafa] p-4 text-center text-xs text-[#888]">পণ্য লোড হচ্ছে…</p> : filteredProducts.map((product) => <article key={product.id} className="overflow-hidden rounded-lg border border-[#eeeeee] bg-white">
                   <a href={"/product?slug=" + encodeURIComponent(product.slug)} className="block">
                     <div className="grid aspect-square w-full place-items-center overflow-hidden bg-[#f5f5f5] p-3">
                       {product.product_images?.[0]?.url ? <img src={product.product_images[0].url} alt={product.title_bn} loading="lazy" className="h-full w-full object-contain" onError={(event) => { event.currentTarget.style.display = "none"; }} /> : <ShoppingBasket size={38} className="text-[#b5afb9]" />}
@@ -266,7 +295,7 @@ function CategoryPage() {
                   </div>
                 </article>)}
               </div>
-              {!filteredProducts.length && <p className="rounded-lg bg-[#fafafa] p-4 text-center text-xs text-[#888]">এই ক্যাটাগরিতে এখনো কোনো পণ্য যোগ করা হয়নি।</p>}
+              {!productsLoading && !filteredProducts.length && <p className="rounded-lg bg-[#fafafa] p-4 text-center text-xs text-[#888]">এই ক্যাটাগরিতে এখনো কোনো পণ্য যোগ করা হয়নি।</p>}
             </section>}
           </section>
         </main>}
