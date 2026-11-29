@@ -140,21 +140,22 @@ function Index() {
       </header>
 
       <main className="mx-auto max-w-6xl px-4 pb-24 pt-5 md:px-6 md:pt-8">
-        <section className="relative isolate grid min-h-[190px] overflow-hidden rounded-[24px] border border-white/10 px-5 py-5 text-white shadow-[0_16px_38px_rgba(18,59,50,0.16)] md:min-h-[340px] md:grid-cols-[1.05fr_.95fr] md:items-center md:rounded-[30px] md:px-12 md:py-10" style={{ background: "radial-gradient(circle at 82% 24%,rgba(217,243,106,.20),transparent 26%),radial-gradient(circle at 12% 100%,rgba(255,255,255,.08),transparent 36%),linear-gradient(125deg,#26005f 0%,#4b08b8 54%,#7418dc 100%)" }}>
-          <div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-[#f8c51c]/35 bg-white/[0.08] px-2.5 py-1 text-[9px] font-extrabold tracking-[.12em] shadow-sm" style={{ color: "#ffe477" }}><span className="h-1.5 w-1.5 rounded-full bg-[#f8c51c]" /> CHITTAGONG LOCAL MARKETPLACE</p>
-            <h1 className="mt-2.5 max-w-xl text-[25px] font-black leading-[1.18] tracking-tight md:mt-5 md:text-[54px] md:leading-[1.15]">চট্টগ্রামের কেনাকাটা,<br className="hidden md:block" /> <span style={{ color: "#f8c51c" }}>এখন এক ঠিকানায়</span></h1>
-            <p className="mt-2 max-w-xl text-[12px] leading-5 md:mt-4 md:text-base md:leading-8" style={{ color: "#eee5fb" }}>চট্টগ্রামের পরিচিত দোকান ও পছন্দের পণ্য—সব এক জায়গায়। সহজে পণ্য খুঁজুন, অর্ডার করুন এবং স্থানীয় ব্যবসার সঙ্গে যুক্ত থাকুন।</p>
-            <div className="mt-3 flex flex-wrap items-center gap-2 md:mt-6 md:gap-3"><a href="/market" className="inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-extrabold md:gap-3 md:rounded-xl md:px-5 md:py-3.5 md:text-sm shadow-[0_10px_28px_rgba(217,243,106,.22)] transition hover:-translate-y-0.5" style={{ background: "#f8c51c", color: "#35105f" }}>কেনাকাটা শুরু করুন <span aria-hidden="true">↗</span></a><a href="/seller" className="inline-flex items-center rounded-lg border border-white/25 bg-white/[0.07] px-3 py-2.5 text-[10px] font-bold md:rounded-xl md:px-4 md:py-3.5 md:text-xs text-white transition hover:bg-white/15">বিক্রেতা হোন</a></div>
-          </div>
-          <div className="relative mt-8 hidden min-h-[205px] items-center justify-center md:mt-0 md:flex md:min-h-[300px]">
-            <div className="relative grid h-56 w-56 place-items-center rounded-full border border-white/20 bg-white/[0.035] shadow-[0_0_70px_rgba(217,243,106,.10)] md:h-64 md:w-64" style={{ borderColor: "rgba(216,239,224,.28)" }}>
-              <div className="absolute inset-5 rounded-full border border-dashed" style={{ borderColor: "rgba(216,239,224,.35)" }} />
-              <div className="absolute inset-10 rounded-full border" style={{ borderColor: "rgba(216,239,224,.25)" }} />
-              <div className="z-10 grid h-28 w-28 place-items-center rounded-[28px] border-4 border-white/20 text-5xl font-black shadow-2xl md:h-32 md:w-32" style={{ background: "linear-gradient(145deg,#ffe477,#f8c51c)", color: "#4b08b8" }}>A</div>
-              <span className="absolute -right-5 top-8 rounded-xl border border-white/60 bg-white px-3.5 py-2.5 text-[11px] font-extrabold shadow-xl" style={{ color: "#4b08b8" }}>🏬 স্থানীয় দোকান</span>
-              <span className="absolute -bottom-2 -left-6 rounded-xl border border-white/60 bg-white px-3.5 py-2.5 text-[11px] font-extrabold shadow-xl" style={{ color: "#4b08b8" }}>🛍️ সহজ অনলাইন অর্ডার</span><span className="absolute -left-5 top-1/2 -translate-y-1/2 rounded-xl bg-[#f8c51c] px-3 py-2 text-[11px] font-extrabold shadow-xl" style={{ color: "#4b08b8" }}>⌚ পছন্দের পণ্য</span>
+        <section className="relative isolate grid grid-cols-[minmax(0,1fr)_104px] items-center gap-2 overflow-hidden rounded-[22px] border border-[#6d2bd0]/20 px-3 py-3.5 text-white shadow-[0_14px_32px_rgba(63,10,143,.18)] sm:grid-cols-[minmax(0,1fr)_132px] sm:gap-3 sm:px-4 sm:py-4 md:min-h-[260px] md:grid-cols-[1.1fr_.9fr] md:gap-6 md:rounded-[30px] md:px-9 md:py-6" style={{ background: "radial-gradient(circle at 82% 24%,rgba(248,197,28,.18),transparent 26%),radial-gradient(circle at 12% 100%,rgba(255,255,255,.08),transparent 36%),linear-gradient(125deg,#26005f 0%,#4b08b8 54%,#7418dc 100%)" }}>
+          <div className="relative z-10 min-w-0">
+            <p className="inline-flex max-w-full items-center gap-1 rounded-full border border-[#f8c51c]/35 bg-white/[0.08] px-2 py-1 text-[7px] font-extrabold tracking-[.08em] text-[#ffe477] sm:text-[8px] md:px-3 md:text-[10px] md:tracking-[.13em]">✦ CHATTOGRAM LOCAL MARKETPLACE</p>
+            <h1 className="mt-2 text-[17px] font-black leading-[1.18] tracking-tight sm:text-[20px] md:mt-4 md:max-w-2xl md:text-[38px] md:leading-[1.13]">Shop Smarter,<br /><span className="text-[#ffdc42]">Live Better!</span></h1>
+            <p className="mt-1.5 max-w-xl text-[9px] leading-[1.55] text-white/80 sm:text-[10px] md:mt-3 md:text-sm md:leading-7">চট্টগ্রামের পরিচিত দোকান ও পছন্দের পণ্য—সব এক মার্কেটপ্লেসে। সহজে খুঁজুন, পছন্দ করুন এবং অর্ডার করুন।</p>
+            <div className="mt-2 flex flex-wrap gap-1.5 md:mt-5 md:gap-3">
+              <a href="/market" className="inline-flex items-center gap-1 rounded-lg bg-gradient-to-r from-[#ffdc42] to-[#f5a900] px-2.5 py-2 text-[9px] font-black text-[#32105f] shadow-[0_6px_16px_rgba(248,197,28,.22)] transition hover:-translate-y-0.5 sm:px-3 sm:text-[10px] md:gap-2 md:rounded-xl md:px-5 md:py-3 md:text-xs">কেনাকাটা শুরু করুন ↗</a>
+              <a href="/seller" className="inline-flex items-center rounded-lg border border-white/30 bg-white/10 px-2.5 py-2 text-[9px] font-bold text-white transition hover:bg-white/20 sm:px-3 sm:text-[10px] md:rounded-xl md:px-4 md:py-3 md:text-xs">বিক্রেতা হোন</a>
             </div>
+          </div>
+          <div className="relative z-10 flex h-[116px] min-w-0 items-center justify-center sm:h-[138px] md:h-[210px]">
+            <div className="absolute h-[88px] w-[88px] rounded-full border border-white/20 bg-white/[.06] shadow-[0_0_50px_rgba(248,197,28,.14)] sm:h-[108px] sm:w-[108px] md:h-52 md:w-52" />
+            <div className="absolute h-[72px] w-[72px] rounded-full border border-dashed border-[#ffdc42]/60 sm:h-[90px] sm:w-[90px] md:h-44 md:w-44" />
+            <img src="/allify-logo.svg" alt="ALLIFY" className="relative z-10 h-[68px] w-[68px] object-contain drop-shadow-[0_10px_18px_rgba(0,0,0,.28)] sm:h-[82px] sm:w-[82px] md:h-40 md:w-40" />
+            <span className="absolute right-0 top-0 max-w-full rounded-lg border border-white/70 bg-white px-1.5 py-1 text-[7px] font-extrabold text-[#4b08b8] shadow-lg sm:px-2 sm:text-[8px] md:right-1 md:top-3 md:rounded-xl md:px-3 md:py-2 md:text-[11px]">🛍️ পছন্দের পণ্য</span>
+            <span className="absolute bottom-0 left-0 max-w-full rounded-lg border border-[#ffe477]/60 bg-[#ffdc42] px-1.5 py-1 text-[7px] font-extrabold text-[#35105f] shadow-lg sm:px-2 sm:text-[8px] md:bottom-3 md:left-1 md:rounded-xl md:px-3 md:py-2 md:text-[11px]">স্থানীয় বাজার</span>
           </div>
         </section>
 

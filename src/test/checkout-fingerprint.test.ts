@@ -23,9 +23,9 @@ describe("createCheckoutRequestFingerprint", () => {
   it("keeps the same fingerprint when the same cart is reordered", () => {
     const reversed = [...base.items].reverse();
 
-    expect(
-      createCheckoutRequestFingerprint({ ...base, items: reversed }),
-    ).toBe(createCheckoutRequestFingerprint(base));
+    expect(createCheckoutRequestFingerprint({ ...base, items: reversed })).toBe(
+      createCheckoutRequestFingerprint(base),
+    );
   });
 
   it("does not mutate the caller's cart array", () => {
@@ -65,9 +65,9 @@ describe("createCheckoutRequestFingerprint", () => {
   ] as Array<[string, Partial<CheckoutFingerprintInput>]>)(
     "changes when checkout field %s changes",
     (_field, changes) => {
-      expect(
-        createCheckoutRequestFingerprint({ ...base, ...changes }),
-      ).not.toBe(createCheckoutRequestFingerprint(base));
+      expect(createCheckoutRequestFingerprint({ ...base, ...changes })).not.toBe(
+        createCheckoutRequestFingerprint(base),
+      );
     },
   );
 });
