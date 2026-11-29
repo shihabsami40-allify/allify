@@ -5,6 +5,7 @@ type Category = {
   id: string;
   slug: string;
   name_bn: string;
+  name_en?: string | null;
   parent_id: string | null;
   sort_order?: number | null;
 };
@@ -67,17 +68,26 @@ export function SellerCategoryPicker({
     const query = searchTerm.trim().toLocaleLowerCase();
     if (!query) return [];
 
+    const normalize = (value: string) =>
+      value.toLocaleLowerCase().replace(/[’']/g, "").replace(/[-_]+/g, " ").replace(/\s+/g, " ").trim();
+    const normalizedQuery = normalize(query);
+
     return categories
-      .filter((category) => category.name_bn.toLocaleLowerCase().includes(query))
+      .filter((category) => {
+        const searchableNames = [category.name_bn, category.name_en ?? "", category.slug.replace(/[-_]+/g, " ")];
+        return searchableNames.some((name) => normalize(name).includes(normalizedQuery));
+      })
       .map((category) => ({
         category,
         path: getCategoryPath(categories, category.id),
         hasChildren: categories.some((item) => item.parent_id === category.id),
       }))
       .sort((a, b) => {
-        const aExact = a.category.name_bn.toLocaleLowerCase() === query ? 0 : 1;
-        const bExact = b.category.name_bn.toLocaleLowerCase() === query ? 0 : 1;
-        return aExact - bExact || a.path.length - b.path.length;
+        const score = (category: Category) => {
+          const names = [category.name_bn, category.name_en ?? "", category.slug.replace(/[-_]+/g, " ")];
+          return names.some((name) => normalize(name) === normalizedQuery) ? 0 : 1;
+        };
+        return score(a.category) - score(b.category) || a.path.length - b.path.length;
       })
       .slice(0, 12);
   }, [categories, searchTerm]);
@@ -124,7 +134,7 @@ export function SellerCategoryPicker({
             <input
               value={searchTerm}
               onChange={(event) => setSearchTerm(event.target.value)}
-              placeholder="ক্যাটাগরির নাম লিখে খুঁজুন"
+              placeholder="বাংলা বা English-এ ক্যাটাগরি খুঁজুন"
               className="h-10 min-w-0 flex-1 bg-transparent text-sm outline-none"
               aria-label="ক্যাটাগরি খুঁজুন"
             />
@@ -154,7 +164,7 @@ export function SellerCategoryPicker({
                 {hasChildren ? <ChevronRight size={17} className="shrink-0 text-[#817989]" /> : <span className="text-[11px] font-semibold text-[#5b16b9]">নির্বাচন</span>}
               </button>
             )) : (
-              <p className="p-5 text-center text-xs text-[#89828f]">এই নামে কোনো ক্যাটাগরি পাওয়া যায়নি।</p>
+              <p className="p-5 text-center text-xs text-[#89828f]">এই নামে কোনো ক্যাটাগরি পাওয়া যায়নি। বাংলা বা English নাম দিয়ে চেষ্টা করুন।</p>
             )}
           </div>
         ) : (
