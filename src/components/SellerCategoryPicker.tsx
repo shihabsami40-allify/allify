@@ -52,10 +52,9 @@ export function SellerCategoryPicker({
   const [pathIds, setPathIds] = useState<string[]>([]);
 
   useEffect(() => {
-    if (!value) {
-      setPathIds([]);
-      return;
-    }
+    // Empty form value is expected while a seller is choosing a parent level.
+    // Do not clear the in-progress path until a leaf category is selected.
+    if (!value) return;
     const path = getCategoryPath(categories, value);
     const root = path[0];
     const matchingGroup = categoryGroups.find((group) => root && group.legacy.some((slug) => slug === root.slug));
