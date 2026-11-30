@@ -132,6 +132,8 @@ export function SellerCategoryPicker({
           <div className="flex items-center gap-2 rounded-lg border border-[#ded8e6] bg-[#fafafa] px-3 focus-within:border-[#7c3ac8]">
             <Search size={16} className="shrink-0 text-[#817989]" />
             <input
+              type="search"
+              autoComplete="off"
               value={searchTerm}
               onChange={(event) => setSearchTerm(event.target.value)}
               placeholder="বাংলা বা English-এ ক্যাটাগরি খুঁজুন"
@@ -153,6 +155,7 @@ export function SellerCategoryPicker({
                 key={category.id}
                 type="button"
                 onClick={() => openCategory(category)}
+                aria-pressed={category.id === value}
                 className="flex w-full items-center gap-2 rounded-lg px-3 py-3 text-left transition hover:bg-[#f8f4ff]"
               >
                 <span className="min-w-0 flex-1">
@@ -202,7 +205,7 @@ export function SellerCategoryPicker({
                     type="button"
                     onClick={() => openCategory(category)}
                     className={"flex min-h-12 w-full items-center gap-3 px-4 py-3 text-left transition hover:bg-[#faf7ff] " + (selected ? "bg-[#f5edff]" : "")}
-                    aria-current={selected ? "true" : undefined}
+                    aria-pressed={selected}
                   >
                     <span className={"grid h-7 w-7 shrink-0 place-items-center rounded-full " + (selected ? "bg-[#5b16b9] text-white" : "bg-[#f2eef6] text-[#786b83]")}>
                       {selected ? <Check size={15} /> : <FolderTree size={14} />}
