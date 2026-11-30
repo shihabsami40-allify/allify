@@ -75,19 +75,34 @@ function CategoryPage() {
 
     (async () => {
       try {
-        const [categoryResult, productResult] = await Promise.all([
-          supabase.from("categories").select("id,slug,name_bn,name_en,parent_id,sort_order").order("sort_order"),
-          supabase.from("products").select("id,slug,title_bn,price,compare_price,stock,category_id,product_images(url,sort_order),seller_stores!inner(name,slug,is_demo,status)").eq("status", "active").eq("seller_stores.status", "active").order("sold_count", { ascending: false }).limit(48),
-        ]);
+        const categoryResult = await supabase
+          .from("categories")
+          .select("id,slug,name_bn,name_en,parent_id,sort_order")
+          .order("sort_order");
         if (categoryResult.error) throw categoryResult.error;
-        if (productResult.error) throw productResult.error;
         if (!alive) return;
         const loaded = (categoryResult.data ?? []) as Category[];
         setCategories(loaded);
-        setProducts((productResult.data ?? []) as Product[]);
+        // The category browser does not display products until a subcategory is chosen.
+        // Avoid downloading an unused product batch on the initial category-page visit.
         if (legacy) {
           const match = groups.find((group) => group.legacy.includes(legacy));
           if (match) setActiveSlug(match.slug);
+          const selected = loaded.find((item) => item.slug === legacy);
+          if (selected) {
+            const productResult = await supabase
+              .from("products")
+              .select("id,slug,title_bn,price,compare_price,stock,category_id,product_images(url,sort_order),seller_stores!inner(name,slug,is_demo,status)")
+              .eq("status", "active")
+              .eq("seller_stores.status", "active")
+              .eq("category_id", selected.id)
+              .order("sort_order", { referencedTable: "product_images", ascending: true })
+              .order("sold_count", { ascending: false })
+              .limit(100);
+            if (productResult.error) throw productResult.error;
+            if (!alive) return;
+            setProducts((productResult.data ?? []) as Product[]);
+          }
         }
         const initialGroup = groups.find((group) => group.slug === requested) ?? groups[0];
         const initialRoots = loaded.filter((item) => initialGroup.all ? !item.parent_id : initialGroup.legacy.includes(item.slug));
