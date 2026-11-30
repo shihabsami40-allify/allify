@@ -205,6 +205,7 @@ function CategoryPage() {
         .eq("status", "active")
         .eq("seller_stores.status", "active")
         .eq("category_id", category.id)
+        .order("sort_order", { referencedTable: "product_images", ascending: true })
         .order("sold_count", { ascending: false })
         .limit(100);
       if (productError) throw productError;
