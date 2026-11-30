@@ -199,8 +199,9 @@ function MarketplacePage() {
     // Never leave a route on a blank/loading screen indefinitely if a network request stalls.
     (async () => {
       try {
-        const [session, cats, productRows, areaRows] = await Promise.all([
-          supabase.auth.getSession(),
+        // Public catalog data must not wait for auth-session resolution.
+        // These requests are independent; render them as soon as they finish.
+        const [cats, productRows, areaRows] = await Promise.all([
           needsCategories
             ? supabase.from("categories").select("id,slug,name_bn,name_en,sort_order,parent_id").order("sort_order")
             : Promise.resolve({ data: [] as any[] }),
@@ -212,7 +213,12 @@ function MarketplacePage() {
             : Promise.resolve({ data: [] as any[] })
         ]);
         if (!alive) return;
+        setCategories(cats.data ?? []);
+        setProducts((productRows.data ?? []) as Product[]);
+        setAreas((areaRows.data ?? []) as Area[]);
 
+        const session = await supabase.auth.getSession();
+        if (!alive) return;
         const currentUser = session.data.session?.user ?? null;
         setUser(currentUser);
         let sellerApplicationSynced = false;
