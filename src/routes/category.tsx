@@ -6,6 +6,7 @@ import {
   Tv, Watch, CarFront, type LucideIcon,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { fetchCachedCatalog } from "@/lib/catalog-cache";
 
 export const Route = createFileRoute("/category")({ component: CategoryPage });
 
@@ -75,13 +76,15 @@ function CategoryPage() {
 
     (async () => {
       try {
-        const categoryResult = await supabase
-          .from("categories")
-          .select("id,slug,name_bn,name_en,parent_id,sort_order")
-          .order("sort_order");
-        if (categoryResult.error) throw categoryResult.error;
+        const loaded = await fetchCachedCatalog<Category[]>("categories:v1", async () => {
+          const categoryResult = await supabase
+            .from("categories")
+            .select("id,slug,name_bn,name_en,parent_id,sort_order")
+            .order("sort_order");
+          if (categoryResult.error) throw categoryResult.error;
+          return (categoryResult.data ?? []) as Category[];
+        });
         if (!alive) return;
-        const loaded = (categoryResult.data ?? []) as Category[];
         setCategories(loaded);
         // The category browser does not display products until a subcategory is chosen.
         // Avoid downloading an unused product batch on the initial category-page visit.
@@ -90,18 +93,21 @@ function CategoryPage() {
           if (match) setActiveSlug(match.slug);
           const selected = loaded.find((item) => item.slug === legacy);
           if (selected) {
-            const productResult = await supabase
-              .from("products")
-              .select("id,slug,title_bn,price,compare_price,stock,category_id,product_images(url,sort_order),seller_stores!inner(name,slug,is_demo,status)")
-              .eq("status", "active")
-              .eq("seller_stores.status", "active")
-              .eq("category_id", selected.id)
-              .order("sort_order", { referencedTable: "product_images", ascending: true })
-              .order("sold_count", { ascending: false })
-              .limit(100);
-            if (productResult.error) throw productResult.error;
+            const cachedProducts = await fetchCachedCatalog<Product[]>("category-products:v1:" + selected.id, async () => {
+              const productResult = await supabase
+                .from("products")
+                .select("id,slug,title_bn,price,compare_price,stock,category_id,product_images(url,sort_order),seller_stores!inner(name,slug,is_demo,status)")
+                .eq("status", "active")
+                .eq("seller_stores.status", "active")
+                .eq("category_id", selected.id)
+                .order("sort_order", { referencedTable: "product_images", ascending: true })
+                .order("sold_count", { ascending: false })
+                .limit(100);
+              if (productResult.error) throw productResult.error;
+              return (productResult.data ?? []) as Product[];
+            });
             if (!alive) return;
-            setProducts((productResult.data ?? []) as Product[]);
+            setProducts(cachedProducts);
           }
         }
         const initialGroup = groups.find((group) => group.slug === requested) ?? groups[0];
@@ -199,17 +205,20 @@ function CategoryPage() {
     // Use the exact category_id saved by Product Add; do not mix in child categories.
     setProductsLoading(true);
     try {
-      const { data, error: productError } = await supabase
-        .from("products")
-        .select("id,slug,title_bn,price,compare_price,stock,category_id,product_images(url,sort_order),seller_stores!inner(name,slug,is_demo,status)")
-        .eq("status", "active")
-        .eq("seller_stores.status", "active")
-        .eq("category_id", category.id)
-        .order("sort_order", { referencedTable: "product_images", ascending: true })
-        .order("sold_count", { ascending: false })
-        .limit(100);
-      if (productError) throw productError;
-      setProducts((data ?? []) as Product[]);
+      const cachedProducts = await fetchCachedCatalog<Product[]>("category-products:v1:" + category.id, async () => {
+        const { data, error: productError } = await supabase
+          .from("products")
+          .select("id,slug,title_bn,price,compare_price,stock,category_id,product_images(url,sort_order),seller_stores!inner(name,slug,is_demo,status)")
+          .eq("status", "active")
+          .eq("seller_stores.status", "active")
+          .eq("category_id", category.id)
+          .order("sort_order", { referencedTable: "product_images", ascending: true })
+          .order("sold_count", { ascending: false })
+          .limit(100);
+        if (productError) throw productError;
+        return (data ?? []) as Product[];
+      });
+      setProducts(cachedProducts);
     } catch (e) {
       console.error("Category products could not be loaded", e);
       setProducts([]);
