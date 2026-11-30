@@ -94,3 +94,15 @@ Changes:
 - No secrets or credentials are recorded in this checkpoint.
 - Repository-only work can continue without owner action.
 - Before Production-specific verification or release, the owner must authorize read-only access to the exact configured Production Supabase project and verify restorable database and Storage backups. Never send credentials in chat.
+
+
+## Additional external check observed after the initial checkpoint commit
+
+- On code head `a95c7c60223acfa73f9c8fbbd42cc010206d933f`, the Cloudflare external check `Workers Builds: allifychattogram` completed **FAILURE**:
+  - Check run: https://github.com/shihabsami40-allify/allify/runs/141597308980
+  - Build ID: `d9f62602-9b44-436a-9abe-a5dd712784a7`.
+  - Cloudflare dashboard build URL: https://dash.cloudflare.com/4b96d88f2075ae1bbe15c5261698d84e/workers/services/view/allifychattogram/production/builds/d9f62602-9b44-436a-9abe-a5dd712784a7
+- The dashboard log URL was attempted through the available browser/web access but was not accessible; no Cloudflare connector is available. The failure reason is therefore **unverified / blocked**, not guessed.
+- This external Cloudflare check is distinct from the passing GitHub Actions build and the READY Vercel Preview. Main's own Cloudflare deploy workflow on main head `3374d2504ab55c88f132481ca214ff71708c5f16` completed SUCCESS; do not infer that this clears the separate PR Preview check.
+- Checkpoint revision `962d7cf8e23c22c6aa3de14532364751c2146c34` also completed GitHub Actions [46342452091](https://github.com/shihabsami40-allify/allify/actions/runs/46342452091) with 9 test files and 109 tests passed, and its exact-head Vercel Preview was READY.
+- Next safe action: keep PR #122 unmerged; diagnose the Cloudflare failure only when authorized build logs are available, while continuing repository-only QA.
