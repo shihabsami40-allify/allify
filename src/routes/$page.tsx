@@ -242,7 +242,6 @@ function MarketplacePage() {
           catch (syncError: any) { if (alive) setError(syncError.message || "বিক্রেতা আবেদন জমা করা যায়নি।"); }
         }
         setCategories(cats.data ?? []);
-        setProducts((productRows.data ?? []) as Product[]);
         setAreas((areaRows.data ?? []) as Area[]);
 
         if (!currentUser) {
