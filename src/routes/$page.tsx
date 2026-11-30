@@ -206,7 +206,7 @@ function MarketplacePage() {
             ? supabase.from("categories").select("id,slug,name_bn,name_en,sort_order,parent_id").order("sort_order")
             : Promise.resolve({ data: [] as any[] }),
           needsProducts
-            ? supabase.from("products").select("id,slug,title_bn,title_en,description,price,compare_price,stock,category_id,product_images(id,url,sort_order),seller_stores!inner(id,name,slug,area,logo_url,banner_url,is_demo,status)").eq("status","active").eq("seller_stores.status","active").order("sold_count",{ascending:false})
+            ? supabase.from("products").select("id,slug,title_bn,title_en,price,compare_price,stock,category_id,product_images(url,sort_order),seller_stores!inner(id,name,slug,logo_url,is_demo,status)").eq("status","active").eq("seller_stores.status","active").order("sort_order",{referencedTable:"product_images",ascending:true}).order("sold_count",{ascending:false})
             : Promise.resolve({ data: [] as any[] }),
           needsAreas
             ? supabase.from("delivery_areas").select("name_bn,name_en").eq("active",true).order("sort_order")
