@@ -371,6 +371,7 @@ function MarketplacePage() {
       } catch (e:any) {
         if (alive) setError(e.message || "তথ্য লোড করা যায়নি।");
       } finally {
+        if (alive && needsStoreDirectory) setStoresLoading(false);
       }
     })();
 
