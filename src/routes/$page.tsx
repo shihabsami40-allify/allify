@@ -12,6 +12,11 @@ import {
 import { getSellerApplicationSubmitError } from "@/lib/seller-application-error";
 import { getPasswordResetFeedback } from "@/lib/password-reset-feedback";
 import { sanitizeStoredCart } from "@/lib/cart-validation";
+import {
+  getPublicCatalogRange,
+  PUBLIC_CATALOG_PAGE_SIZE,
+  splitPublicCatalogPage,
+} from "@/lib/catalog-pagination";
 import { AdminCatalogControls } from "@/components/AdminCatalogControls";
 import { SellerCategoryPicker } from "@/components/SellerCategoryPicker";
 
@@ -210,7 +215,7 @@ function MarketplacePage() {
             : Promise.resolve({ data: [] as any[] }),
           needsProducts
             ? (["market", "search"].includes(page)
-              ? supabase.from("products").select("id,slug,title_bn,title_en,description,price,compare_price,stock,category_id,product_images(url,sort_order),seller_stores!inner(id,name,slug,area,logo_url,is_demo,status)").eq("status","active").eq("seller_stores.status","active").order("sort_order",{referencedTable:"product_images",ascending:true}).order("sold_count",{ascending:false}).order("id",{ascending:true}).range(0,24)
+              ? supabase.from("products").select("id,slug,title_bn,title_en,description,price,compare_price,stock,category_id,product_images(url,sort_order),seller_stores!inner(id,name,slug,area,logo_url,is_demo,status)").eq("status","active").eq("seller_stores.status","active").order("sort_order",{referencedTable:"product_images",ascending:true}).order("sold_count",{ascending:false}).order("id",{ascending:true}).range(0, PUBLIC_CATALOG_PAGE_SIZE)
               : supabase.from("products").select("id,slug,title_bn,title_en,description,price,compare_price,stock,category_id,product_images(url,sort_order),seller_stores!inner(id,name,slug,area,logo_url,is_demo,status)").eq("status","active").eq("seller_stores.status","active").order("sort_order",{referencedTable:"product_images",ascending:true}).order("sold_count",{ascending:false}))
             : Promise.resolve({ data: [] as any[] }),
           needsAreas
@@ -221,14 +226,15 @@ function MarketplacePage() {
         setCategories(cats.data ?? []);
         const loadedProducts = (productRows.data ?? []) as Product[];
         if (["market", "search"].includes(page)) {
-          setProducts(loadedProducts.slice(0, 24));
-          setProductsHasMore(loadedProducts.length > 24);
-          setProductsOffset(24);
+          const firstPage = splitPublicCatalogPage(loadedProducts);
+          setProducts(firstPage.items);
+          setProductsHasMore(firstPage.hasMore);
+          setProductsOffset(PUBLIC_CATALOG_PAGE_SIZE);
           setProductsLoadingMore(false);
         } else {
           setProducts(loadedProducts);
           setProductsHasMore(false);
-          setProductsOffset(24);
+          setProductsOffset(PUBLIC_CATALOG_PAGE_SIZE);
         }
         setAreas((areaRows.data ?? []) as Area[]);
 
@@ -460,6 +466,7 @@ function MarketplacePage() {
     setProductsLoadingMore(true);
     setError("");
     try {
+      const range = getPublicCatalogRange(productsOffset);
       const { data, error: loadError } = await supabase
         .from("products")
         .select("id,slug,title_bn,title_en,description,price,compare_price,stock,category_id,product_images(url,sort_order),seller_stores!inner(id,name,slug,area,logo_url,is_demo,status)")
@@ -468,15 +475,15 @@ function MarketplacePage() {
         .order("sort_order", { referencedTable: "product_images", ascending: true })
         .order("sold_count", { ascending: false })
         .order("id", { ascending: true })
-        .range(productsOffset, productsOffset + 24);
+        .range(range.from, range.to);
       if (loadError) throw loadError;
-      const nextBatch = (data ?? []) as Product[];
+      const nextPage = splitPublicCatalogPage((data ?? []) as Product[]);
       setProducts((current) => {
         const existingIds = new Set(current.map((product) => product.id));
-        return [...current, ...nextBatch.filter((product) => !existingIds.has(product.id)).slice(0, 24)];
+        return [...current, ...nextPage.items.filter((product) => !existingIds.has(product.id))];
       });
-      setProductsOffset((offset) => offset + 24);
-      setProductsHasMore(nextBatch.length > 24);
+      setProductsOffset((offset) => offset + PUBLIC_CATALOG_PAGE_SIZE);
+      setProductsHasMore(nextPage.hasMore);
     } catch (loadError: any) {
       setError(loadError.message || "আরও পণ্য লোড করা যায়নি।");
     } finally {
