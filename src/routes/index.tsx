@@ -132,6 +132,7 @@ function Index() {
         </div>
         <nav className="mx-auto flex max-w-6xl gap-6 overflow-x-auto whitespace-nowrap px-4 pb-3.5 text-xs font-semibold md:px-6" style={{ color: "#625476" }}>
           <a href="/market">সব পণ্য</a>
+          <a href="/stores">সকল দোকান</a>
           <a href="#local">স্থানীয় দোকান</a>
           <a href="#products">জনপ্রিয় পণ্য</a>
           <a href="/seller">বিক্রেতা হোন</a>
@@ -211,9 +212,10 @@ function Index() {
         </div>
       </footer>
 
-      <nav aria-label="মোবাইল নেভিগেশন" className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t bg-white/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_rgba(0,0,0,0.08)] backdrop-blur sm:hidden">
+      <nav aria-label="মোবাইল নেভিগেশন" className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t bg-white/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_rgba(0,0,0,0.08)] backdrop-blur sm:hidden">
         <a href="/" aria-current="page" className="flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-bold" style={{ color: "#4b08b8" }}><span aria-hidden="true" className="text-lg leading-5">⌂</span><span>হোম</span></a>
         <a href="/category" className="flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px]" style={{ color: "#766b8c" }}><span aria-hidden="true" className="text-lg leading-5">▦</span><span>ক্যাটাগরি</span></a>
+        <a href="/stores" className="flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px]" style={{ color: "#766b8c" }}><span aria-hidden="true" className="text-lg leading-5">🏪</span><span>দোকান</span></a>
         <a href="/cart" className="flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px]" style={{ color: "#766b8c" }}><span aria-hidden="true" className="text-lg leading-5">🛒</span><span>কার্ট ({cartCount.toLocaleString("bn-BD")})</span></a>
         <a href="/account" className="flex min-h-14 flex-col items-center justify-center gap-0.5 text-[10px]" style={{ color: "#766b8c" }}><span aria-hidden="true" className="text-lg leading-5">♙</span><span>অ্যাকাউন্ট</span></a>
 
