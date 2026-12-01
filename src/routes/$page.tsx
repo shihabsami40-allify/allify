@@ -1328,15 +1328,15 @@ function MarketplacePage() {
         <input value={storesSearch} onChange={(event) => setStoresSearch(event.target.value)} aria-label="দোকান খুঁজুন" placeholder="দোকানের নাম, এলাকা বা বিবরণ দিয়ে খুঁজুন..." className="min-w-0 flex-1 bg-transparent text-sm outline-none" />
         {storesSearch && <button type="button" onClick={() => setStoresSearch("")} className="text-xs text-muted-foreground">মুছুন</button>}
       </label>
-      {storesLoading ? <div className={panel+" py-10 text-center text-sm text-muted-foreground"}>দোকানগুলো লোড হচ্ছে…</div> : visibleStores.length ? <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3">{visibleStores.map((item, index) => {
+      {storesLoading ? <div className={panel+" py-10 text-center text-sm text-muted-foreground"}>দোকানগুলো লোড হচ্ছে…</div> : visibleStores.length ? <div className="grid grid-cols-1 gap-x-4 gap-y-7 sm:grid-cols-2 sm:gap-x-5 sm:gap-y-8 xl:grid-cols-3">{visibleStores.map((item, index) => {
         const productCount = (item.products || []).filter((product: any) => product.status === "active").length;
         const storeNumber = String(index + 1).padStart(3, "0");
-        return <Link key={item.id} to={"/store" as any} search={{ slug: item.slug } as any} className="group block min-w-0 overflow-hidden rounded-2xl border border-[#e9def8] bg-white shadow-[0_4px_18px_rgba(55,20,100,0.07)] transition duration-200 hover:-translate-y-0.5 hover:border-[#cbb4ef] hover:shadow-[0_10px_26px_rgba(55,20,100,0.13)]">
-          <div className="relative h-[104px] overflow-hidden bg-gradient-to-r from-[#26005f] via-[#5b16a8] to-[#8b45d6] sm:h-[120px]">
-            {item.banner_url ? <img src={item.banner_url} alt={item.name+" ব্যানার"} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-center transition duration-300 group-hover:scale-[1.02]" onError={(event) => { event.currentTarget.style.display = "none"; }} /> : <div className="absolute inset-0 bg-[radial-gradient(circle_at_82%_18%,rgba(255,221,115,.42),transparent_32%),linear-gradient(115deg,#26005f,#5b16a8_58%,#8b45d6)]"><div className="absolute -right-5 -top-12 h-32 w-32 rounded-full border border-white/20" /><span className="absolute bottom-3 left-4 text-[10px] font-bold tracking-[.2em] text-white/75">ALLIFY STORE</span></div>}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#18052f]/15 to-transparent" />
+        return <Link key={item.id} to={"/store" as any} search={{ slug: item.slug } as any} className="group block min-w-0 overflow-hidden rounded-[22px] border border-[#dfd0f2] bg-white shadow-[0_6px_22px_rgba(55,20,100,0.10)] ring-1 ring-white transition duration-200 hover:-translate-y-0.5 hover:border-[#c4a9e9] hover:shadow-[0_12px_30px_rgba(55,20,100,0.15)]">
+          <div className="relative flex h-[116px] items-center justify-center overflow-hidden bg-gradient-to-r from-[#21004f] via-[#4b08b8] to-[#7418c9] sm:h-[144px]">
+            {item.banner_url ? <img src={item.banner_url} alt={item.name+" ব্যানার"} loading="lazy" className="relative z-[1] h-full w-full object-contain object-center" onError={(event) => { event.currentTarget.style.display = "none"; }} /> : <div className="absolute inset-0 bg-[radial-gradient(circle_at_82%_18%,rgba(255,221,115,.42),transparent_32%),linear-gradient(115deg,#26005f,#5b16a8_58%,#8b45d6)]"><div className="absolute -right-5 -top-12 h-32 w-32 rounded-full border border-white/20" /><span className="absolute bottom-3 left-4 text-[10px] font-bold tracking-[.2em] text-white/75">ALLIFY STORE</span></div>}
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,.08),transparent_70%)]" />
           </div>
-          <div className="flex min-w-0 items-center gap-3 px-3.5 py-3 sm:px-4 sm:py-3.5">
+          <div className="flex min-w-0 items-center gap-3.5 px-4 py-4 sm:px-5 sm:py-4.5">
             <div className="grid h-[64px] w-[64px] shrink-0 place-items-center overflow-hidden rounded-2xl border border-[#eee5f8] bg-white p-1 shadow-[0_3px_12px_rgba(31,12,55,.10)] sm:h-[70px] sm:w-[70px]">{item.logo_url ? <img src={item.logo_url} alt={item.name+" লোগো"} loading="lazy" className="h-full w-full rounded-xl object-contain" onError={(event) => { event.currentTarget.style.display = "none"; }} /> : <span className="text-2xl font-black text-[#4b08b8]">{(item.name || "দ").slice(0,1)}</span>}</div>
             <div className="min-w-0 flex-1 self-center">
               <h3 className="break-words text-[15px] font-extrabold leading-6 text-[#28133f] sm:text-base">{item.name}</h3>
@@ -1344,7 +1344,7 @@ function MarketplacePage() {
             </div>
             <span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#f3ecfc] text-base font-bold text-[#4b08b8] transition group-hover:bg-[#4b08b8] group-hover:text-white">↗</span>
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#f0eaf7] bg-[#fdfbff] px-3.5 py-2.5 sm:px-4">
+          <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-[#eee5f7] bg-[#faf7ff] px-4 py-3 sm:px-5">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#f2eafd] px-2.5 py-1.5 text-[11px] font-bold text-[#4b08b8]"><span aria-hidden="true">▦</span>{productCount.toLocaleString("bn-BD")}টি পণ্য</span>
             <span className="rounded-full border border-[#eadcf9] bg-white px-2.5 py-1.5 text-[10px] font-bold tracking-wide text-[#6b4b91]">দোকান #{storeNumber}</span>
             <span className="ml-auto shrink-0 text-xs font-bold text-[#4b08b8] transition group-hover:translate-x-0.5">দোকান দেখুন →</span>
