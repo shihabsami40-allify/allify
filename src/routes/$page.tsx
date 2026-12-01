@@ -1330,14 +1330,11 @@ function MarketplacePage() {
       </label>
       {storesLoading ? <div className={panel+" py-10 text-center text-sm text-muted-foreground"}>দোকানগুলো লোড হচ্ছে…</div> : visibleStores.length ? <div className="grid grid-cols-2 items-start gap-3 sm:gap-4 xl:grid-cols-3">{visibleStores.map((item, index) => {
         const productCount = (item.products || []).filter((product: any) => product.status === "active").length;
-        const storeNumber = String(index + 1).padStart(3, "0");
+        const storeNumber = (index + 1).toLocaleString("bn-BD");
         return <Link key={item.id} to={"/store" as any} search={{ slug: item.slug } as any}
           className="group block min-w-0 self-start overflow-hidden rounded-2xl border border-[#e6dcf2] bg-white shadow-[0_3px_14px_rgba(55,20,100,0.08)] transition duration-200 hover:-translate-y-0.5 hover:border-[#c4a9e9] hover:shadow-[0_8px_22px_rgba(55,20,100,0.13)]">
-          <div className="relative h-[76px] overflow-hidden bg-gradient-to-r from-[#21004f] via-[#4b08b8] to-[#7418c9] sm:h-[92px]">
-            {item.banner_url ? <>
-              <img src={item.banner_url} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-40 blur-md" onError={(event) => { event.currentTarget.style.display = "none"; }} />
-              <img src={item.banner_url} alt={item.name+" ব্যানার"} loading="lazy" className="relative z-[1] h-full w-full object-contain px-2 py-1.5 drop-shadow-sm" onError={(event) => { event.currentTarget.style.display = "none"; }} />
-            </> : <div className="absolute inset-0 bg-[radial-gradient(circle_at_82%_18%,rgba(255,221,115,.42),transparent_32%),linear-gradient(115deg,#26005f,#5b16a8_58%,#8b45d6)]"><span className="absolute bottom-2 left-3 text-[9px] font-bold tracking-[.18em] text-white/75">ALLIFY STORE</span></div>}
+          <div className="relative h-[76px] overflow-hidden rounded-t-[inherit] bg-gradient-to-r from-[#21004f] via-[#4b08b8] to-[#7418c9] sm:h-[92px]">
+            {item.banner_url ? <img src={item.banner_url} alt={item.name+" ব্যানার"} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-center" onError={(event) => { event.currentTarget.style.display = "none"; }} /> : <div className="absolute inset-0 bg-[radial-gradient(circle_at_82%_18%,rgba(255,221,115,.42),transparent_32%),linear-gradient(115deg,#26005f,#5b16a8_58%,#8b45d6)]"><span className="absolute bottom-2 left-3 text-[9px] font-bold tracking-[.18em] text-white/75">ALLIFY STORE</span></div>}
           </div>
           <div className="flex min-w-0 items-center gap-2.5 px-2.5 py-3 sm:gap-3 sm:px-3.5">
             <div className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-xl border border-[#eee5f8] bg-white p-0.5 shadow-sm sm:h-12 sm:w-12">
@@ -1350,7 +1347,7 @@ function MarketplacePage() {
           </div>
           <div className="flex min-w-0 items-center justify-between gap-1.5 border-t border-[#eee5f7] bg-[#faf7ff] px-2.5 py-2 sm:px-3.5">
             <span className="min-w-0 truncate rounded-full bg-[#f2eafd] px-2 py-1 text-[9px] font-bold text-[#4b08b8] sm:text-[10px]">▦ {productCount.toLocaleString("bn-BD")}টি পণ্য</span>
-            <span className="shrink-0 rounded-full border border-[#eadcf9] bg-white px-2 py-1 text-[9px] font-bold text-[#6b4b91] sm:text-[10px]">#{storeNumber}</span>
+            <span className="shrink-0 rounded-full border border-[#eadcf9] bg-white px-2 py-1 text-[9px] font-bold text-[#6b4b91] sm:text-[10px]">দোকান {storeNumber}</span>
             <span className="shrink-0 text-[10px] font-bold text-[#4b08b8] sm:text-xs">দেখুন ↗</span>
           </div>
         </Link>;
