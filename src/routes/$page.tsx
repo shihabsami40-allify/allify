@@ -329,7 +329,7 @@ function MarketplacePage() {
         if (needsStoreDirectory) {
           const { data: storeRows, error: storesError } = await supabase
             .from("seller_stores")
-            .select("id,name,name_en,slug,description,area,address,logo_url,banner_url,is_demo,status,products(id,status)")
+            .select("id,name,name_en,slug,description,area,address,logo_url,banner_url,is_demo,status,created_at,products(id,status)")
             .eq("status", "active")
             .eq("is_demo", false)
             .order("created_at", { ascending: false })
@@ -1315,7 +1315,7 @@ function MarketplacePage() {
   let body:any;
   if (page === "stores") {
     const q = storesSearch.trim().toLocaleLowerCase();
-    const visibleStores = storesDirectory.filter((item) => [item.name, item.name_en || "", item.area || "", item.description || ""].join(" ").toLocaleLowerCase().includes(q));
+    const visibleStores = storesDirectory.filter((item) => [item.name, item.name_en || "", item.area || "", item.description || ""].join(" ").toLocaleLowerCase().includes(q)).sort((a, b) => new Date(a.created_at || 0).getTime() - new Date(b.created_at || 0).getTime());
     body = shell("সকল দোকান", <>
       <section className="mb-5 overflow-hidden rounded-2xl border border-[#eadffb] bg-gradient-to-r from-[#26005f] via-[#4b08b8] to-[#7418dc] px-4 py-5 text-white sm:px-6 sm:py-7">
         <p className="text-xs font-semibold tracking-wide text-[#ffdf65]">ALLIFY · CHATTOGRAM</p>
@@ -1328,13 +1328,30 @@ function MarketplacePage() {
         <input value={storesSearch} onChange={(event) => setStoresSearch(event.target.value)} aria-label="দোকান খুঁজুন" placeholder="দোকানের নাম, এলাকা বা বিবরণ দিয়ে খুঁজুন..." className="min-w-0 flex-1 bg-transparent text-sm outline-none" />
         {storesSearch && <button type="button" onClick={() => setStoresSearch("")} className="text-xs text-muted-foreground">মুছুন</button>}
       </label>
-      {storesLoading ? <div className={panel+" py-10 text-center text-sm text-muted-foreground"}>দোকানগুলো লোড হচ্ছে…</div> : visibleStores.length ? <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">{visibleStores.map((item) => {
+      {storesLoading ? <div className={panel+" py-10 text-center text-sm text-muted-foreground"}>দোকানগুলো লোড হচ্ছে…</div> : visibleStores.length ? <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">{visibleStores.map((item, index) => {
         const productCount = (item.products || []).filter((product: any) => product.status === "active").length;
-        return <Link key={item.id} to={"/store" as any} search={{ slug: item.slug } as any} className="group overflow-hidden rounded-2xl border border-[#eadffb] bg-card shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
-          <div className="relative h-28 overflow-hidden bg-gradient-to-r from-[#eee5fb] via-[#faf8ff] to-[#fff4c8] sm:h-32">{item.banner_url ? <img src={item.banner_url} alt="" loading="lazy" className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]" onError={(event) => { event.currentTarget.style.display = "none"; }} /> : <div className="grid h-full place-items-center text-3xl text-[#8a68bd]">🏪</div>}</div>
-          <div className="p-4"><div className="flex items-center gap-3"><div className="-mt-9 grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-2xl border-4 border-card bg-card text-xl font-bold text-primary shadow-sm">{item.logo_url ? <img src={item.logo_url} alt={item.name+" লোগো"} loading="lazy" className="h-full w-full object-cover" onError={(event) => { event.currentTarget.style.display = "none"; }} /> : item.name.slice(0,1)}</div><div className="min-w-0 flex-1"><h3 className="truncate text-base font-bold">{item.name}</h3><p className="mt-0.5 truncate text-xs text-muted-foreground">{item.area || "চট্টগ্রাম"}</p></div><span aria-hidden="true" className="text-lg text-primary">↗</span></div>
-          {item.description && <p className="mt-3 line-clamp-2 min-h-9 text-xs leading-5 text-muted-foreground">{item.description}</p>}
-          <div className="mt-3 flex items-center justify-between border-t pt-3 text-xs"><span className="font-semibold text-primary">{productCount.toLocaleString("bn-BD")}টি পণ্য</span><span className="font-semibold text-muted-foreground">দোকান দেখুন →</span></div></div>
+        const storeNumber = String(index + 1).padStart(3, "0");
+        return <Link key={item.id} to={"/store" as any} search={{ slug: item.slug } as any} className="group relative overflow-hidden rounded-[22px] border border-[#e9def8] bg-white shadow-[0_5px_22px_rgba(55,20,100,0.07)] transition duration-300 hover:-translate-y-1 hover:border-[#cbb4ef] hover:shadow-[0_14px_34px_rgba(55,20,100,0.14)]">
+          <div className="relative h-36 overflow-hidden bg-gradient-to-br from-[#2d075f] via-[#6b31b5] to-[#f4d77a] sm:h-40">
+            {item.banner_url ? <img src={item.banner_url} alt={item.name+" ব্যানার"} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]" onError={(event) => { event.currentTarget.style.display = "none"; }} /> : <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(255,221,115,.55),transparent_35%),linear-gradient(120deg,#2d075f,#6b31b5_58%,#9a72d0)]"><div className="absolute -right-8 -top-12 h-44 w-44 rounded-full border border-white/20" /><div className="absolute -right-2 -top-6 h-32 w-32 rounded-full border border-white/20" /><span className="absolute bottom-4 left-5 text-xs font-bold tracking-[.24em] text-white/75">ALLIFY STORE</span></div>}
+            <div className="absolute inset-0 bg-gradient-to-t from-[#18052f]/45 via-transparent to-black/5" />
+            <span className="absolute right-3 top-3 rounded-full border border-white/25 bg-[#210b3d]/55 px-3 py-1.5 text-[10px] font-bold tracking-wide text-white shadow-sm backdrop-blur-md">দোকান #{storeNumber}</span>
+          </div>
+          <div className="relative px-4 pb-4 pt-0">
+            <div className="-mt-10 flex items-end gap-3">
+              <div className="grid h-[76px] w-[76px] shrink-0 place-items-center overflow-hidden rounded-[20px] border-[4px] border-white bg-white text-2xl font-black text-[#4b08b8] shadow-[0_4px_15px_rgba(31,12,55,.18)]">{item.logo_url ? <img src={item.logo_url} alt={item.name+" লোগো"} loading="lazy" className="h-full w-full bg-white object-contain p-1.5" onError={(event) => { event.currentTarget.style.display = "none"; }} /> : <span>{(item.name || "দ").slice(0,1)}</span>}</div>
+              <div className="min-w-0 flex-1 pb-1">
+                <h3 className="truncate text-[15px] font-extrabold tracking-tight text-[#28133f] sm:text-base">{item.name}</h3>
+                <p className="mt-1 flex items-center gap-1 truncate text-xs text-[#776987]"><span aria-hidden="true">⌖</span>{item.area || "চট্টগ্রাম"}</p>
+              </div>
+              <span aria-hidden="true" className="mb-1 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#f3ecfc] text-base font-bold text-[#4b08b8] transition group-hover:bg-[#4b08b8] group-hover:text-white">↗</span>
+            </div>
+            <p className="mt-3 line-clamp-2 min-h-10 text-xs leading-5 text-[#756a82]">{item.description || "চট্টগ্রামের স্থানীয় একটি ALLIFY স্টোর। পণ্য দেখতে দোকানে প্রবেশ করুন।"}</p>
+            <div className="mt-3 flex items-center justify-between border-t border-[#f0eaf7] pt-3">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#f5effd] px-3 py-1.5 text-[11px] font-bold text-[#4b08b8]"><span aria-hidden="true">▦</span>{productCount.toLocaleString("bn-BD")}টি পণ্য</span>
+              <span className="text-xs font-bold text-[#4b08b8] transition group-hover:translate-x-0.5">দোকান দেখুন <span aria-hidden="true">→</span></span>
+            </div>
+          </div>
         </Link>;
       })}</div> : <div className={panel+" py-10 text-center"}><p className="font-semibold">{storesDirectory.length ? "কোনো দোকান খুঁজে পাওয়া যায়নি।" : "এখনো কোনো সক্রিয় দোকান যুক্ত হয়নি।"}</p><p className="mt-2 text-sm text-muted-foreground">নতুন দোকান যুক্ত হলে এখানে স্বয়ংক্রিয়ভাবে দেখা যাবে।</p>{storesSearch && <button type="button" onClick={() => setStoresSearch("")} className={linkClass+" mt-3"}>সার্চ মুছুন</button>}</div>}
     </>);
