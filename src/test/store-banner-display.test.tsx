@@ -5,7 +5,9 @@ import { StoreBannerDisplay } from "@/components/StoreBannerDisplay";
 
 describe("StoreBannerDisplay", () => {
   it("shows the complete uploaded banner without cropping in compact cards", () => {
-    render(<StoreBannerDisplay src="/sample-wide-banner.webp" alt="দোকানের ব্যানার" variant="card" />);
+    render(
+      <StoreBannerDisplay src="/sample-wide-banner.webp" alt="দোকানের ব্যানার" variant="card" />,
+    );
 
     const image = screen.getByRole("img", { name: "দোকানের ব্যানার" });
 
