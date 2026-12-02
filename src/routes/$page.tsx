@@ -12,6 +12,11 @@ import {
 import { getSellerApplicationSubmitError } from "@/lib/seller-application-error";
 import { getPasswordResetFeedback } from "@/lib/password-reset-feedback";
 import { sanitizeStoredCart } from "@/lib/cart-validation";
+import {
+  getPublicCatalogRange,
+  PUBLIC_CATALOG_PAGE_SIZE,
+  splitPublicCatalogPage,
+} from "@/lib/catalog-pagination";
 import { AdminCatalogControls } from "@/components/AdminCatalogControls";
 import { SellerCategoryPicker } from "@/components/SellerCategoryPicker";
 
@@ -43,6 +48,9 @@ function MarketplacePage() {
   const [user, setUser] = useState<any>(null);
   const [role, setRole] = useState("customer");
   const [products, setProducts] = useState<Product[]>([]);
+  const [productsHasMore, setProductsHasMore] = useState(false);
+  const [productsLoadingMore, setProductsLoadingMore] = useState(false);
+  const [productsOffset, setProductsOffset] = useState(24);
   const [categories, setCategories] = useState<any[]>([]);
   const [areas, setAreas] = useState<Area[]>([]);
   const [cart, setCart] = useState<CartLine[]>([]);
@@ -204,20 +212,39 @@ function MarketplacePage() {
     // Never leave a route on a blank/loading screen indefinitely if a network request stalls.
     (async () => {
       try {
-        const [session, cats, productRows, areaRows] = await Promise.all([
-          supabase.auth.getSession(),
+        // Public catalog data must not wait for auth-session resolution.
+        // These requests are independent; render them as soon as they finish.
+        const [cats, productRows, areaRows] = await Promise.all([
           needsCategories
             ? supabase.from("categories").select("id,slug,name_bn,name_en,sort_order,parent_id").order("sort_order")
             : Promise.resolve({ data: [] as any[] }),
           needsProducts
-            ? supabase.from("products").select("id,slug,title_bn,title_en,description,price,compare_price,stock,category_id,product_images(id,url,sort_order),seller_stores!inner(id,name,slug,area,logo_url,banner_url,is_demo,status)").eq("status","active").eq("seller_stores.status","active").order("sold_count",{ascending:false})
+            ? (["market", "search"].includes(page)
+              ? supabase.from("products").select("id,slug,title_bn,title_en,description,price,compare_price,stock,category_id,product_images(url,sort_order),seller_stores!inner(id,name,slug,area,logo_url,is_demo,status)").eq("status","active").eq("seller_stores.status","active").order("sort_order",{referencedTable:"product_images",ascending:true}).order("sold_count",{ascending:false}).order("id",{ascending:true}).range(0, PUBLIC_CATALOG_PAGE_SIZE)
+              : supabase.from("products").select("id,slug,title_bn,title_en,description,price,compare_price,stock,category_id,product_images(url,sort_order),seller_stores!inner(id,name,slug,area,logo_url,is_demo,status)").eq("status","active").eq("seller_stores.status","active").order("sort_order",{referencedTable:"product_images",ascending:true}).order("sold_count",{ascending:false}))
             : Promise.resolve({ data: [] as any[] }),
           needsAreas
             ? supabase.from("delivery_areas").select("name_bn,name_en").eq("active",true).order("sort_order")
             : Promise.resolve({ data: [] as any[] })
         ]);
         if (!alive) return;
+        setCategories(cats.data ?? []);
+        const loadedProducts = (productRows.data ?? []) as Product[];
+        if (["market", "search"].includes(page)) {
+          const firstPage = splitPublicCatalogPage(loadedProducts);
+          setProducts(firstPage.items);
+          setProductsHasMore(firstPage.hasMore);
+          setProductsOffset(PUBLIC_CATALOG_PAGE_SIZE);
+          setProductsLoadingMore(false);
+        } else {
+          setProducts(loadedProducts);
+          setProductsHasMore(false);
+          setProductsOffset(PUBLIC_CATALOG_PAGE_SIZE);
+        }
+        setAreas((areaRows.data ?? []) as Area[]);
 
+        const session = await supabase.auth.getSession();
+        if (!alive) return;
         const currentUser = session.data.session?.user ?? null;
         setUser(currentUser);
         let sellerApplicationSynced = false;
@@ -226,7 +253,6 @@ function MarketplacePage() {
           catch (syncError: any) { if (alive) setError(syncError.message || "বিক্রেতা আবেদন জমা করা যায়নি।"); }
         }
         setCategories(cats.data ?? []);
-        setProducts((productRows.data ?? []) as Product[]);
         setAreas((areaRows.data ?? []) as Area[]);
 
         if (!currentUser) {
@@ -454,6 +480,36 @@ function MarketplacePage() {
         (!cat || matchingCategoryIds.includes(p.category_id || ""));
     });
   }, [products,categories,page,searchStr]);
+
+  const loadMoreCatalogProducts = async () => {
+    if (productsLoadingMore || !productsHasMore || !["market", "search"].includes(page)) return;
+    setProductsLoadingMore(true);
+    setError("");
+    try {
+      const range = getPublicCatalogRange(productsOffset);
+      const { data, error: loadError } = await supabase
+        .from("products")
+        .select("id,slug,title_bn,title_en,description,price,compare_price,stock,category_id,product_images(url,sort_order),seller_stores!inner(id,name,slug,area,logo_url,is_demo,status)")
+        .eq("status", "active")
+        .eq("seller_stores.status", "active")
+        .order("sort_order", { referencedTable: "product_images", ascending: true })
+        .order("sold_count", { ascending: false })
+        .order("id", { ascending: true })
+        .range(range.from, range.to);
+      if (loadError) throw loadError;
+      const nextPage = splitPublicCatalogPage((data ?? []) as Product[]);
+      setProducts((current) => {
+        const existingIds = new Set(current.map((product) => product.id));
+        return [...current, ...nextPage.items.filter((product) => !existingIds.has(product.id))];
+      });
+      setProductsOffset((offset) => offset + PUBLIC_CATALOG_PAGE_SIZE);
+      setProductsHasMore(nextPage.hasMore);
+    } catch (loadError: any) {
+      setError(loadError.message || "আরও পণ্য লোড করা যায়নি।");
+    } finally {
+      setProductsLoadingMore(false);
+    }
+  };
 
   const syncPendingSellerApplication = async (authUser: any) => {
     const draft = authUser?.user_metadata?.pending_seller_application;
@@ -1368,9 +1424,16 @@ function MarketplacePage() {
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">{filtered.map(productCard)}</div>
       ) : (
         <div className={panel+" py-10 text-center"}>
-          <p className="font-semibold">কোনো পণ্য পাওয়া যায়নি।</p>
+          <p className="font-semibold">{productsHasMore ? "আরও পণ্য খুঁজে দেখা হচ্ছে।" : "কোনো পণ্য পাওয়া যায়নি।"}</p>
           <p className="mt-2 text-sm text-muted-foreground">পণ্যের বাংলা বা ইংরেজি নাম, দোকানের নাম অথবা ক্যাটাগরি দিয়ে আবার খুঁজুন।</p>
-          <Link to={"/market" as any} className={primary+" mt-4 inline-block"}>সব পণ্য দেখুন</Link>
+          {!productsHasMore && <Link to={"/market" as any} className={primary+" mt-4 inline-block"}>সব পণ্য দেখুন</Link>}
+        </div>
+      )}
+      {productsHasMore && (
+        <div className="mt-6 flex justify-center">
+          <button type="button" className={secondary+" min-w-44"} onClick={() => void loadMoreCatalogProducts()} disabled={productsLoadingMore}>
+            {productsLoadingMore ? "পণ্য লোড হচ্ছে…" : "আরও পণ্য দেখুন"}
+          </button>
         </div>
       )}
     </>);
