@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { StoreBannerDisplay } from "@/components/StoreBannerDisplay";
@@ -44,6 +44,22 @@ describe("StoreBannerDisplay", () => {
     );
 
     expect(screen.getByText("ব্যানার নেই")).toBeInTheDocument();
+    expect(screen.queryByRole("img")).not.toBeInTheDocument();
+  });
+
+  it("shows the fallback when an uploaded banner fails to load", () => {
+    render(
+      <StoreBannerDisplay
+        src="/unavailable-banner.webp"
+        alt="দোকানের ব্যানার"
+        variant="preview"
+        fallbackText="ব্যানার লোড হয়নি"
+      />,
+    );
+
+    fireEvent.error(screen.getByRole("img", { name: "দোকানের ব্যানার" }));
+
+    expect(screen.getByText("ব্যানার লোড হয়নি")).toBeInTheDocument();
     expect(screen.queryByRole("img")).not.toBeInTheDocument();
   });
 
