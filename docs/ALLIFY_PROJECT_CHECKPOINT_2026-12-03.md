@@ -62,3 +62,16 @@ Updated: 2026-12-03 (Bangladesh time)
 - No Production database or Storage writes, migrations, security changes, backup/restore, Production deployment/alias changes, PR merges, billing changes, credential/secret operations, or external customer/vendor contact.
 - No secrets or credentials are recorded.
 - Repository-only documentation and QA work is safe to continue without owner action.
+
+
+## Follow-up run — 2026-12-04: broken banner fallback
+
+- Implemented an explicit image-load failure state in `src/components/StoreBannerDisplay.tsx`.
+- A non-empty but unreachable banner URL now switches to the supplied fallback text after the image `onError` event; it no longer leaves only an empty gradient frame.
+- Added a regression test in `src/test/store-banner-display.test.tsx` that fires an image error and verifies the fallback appears and the broken image is removed.
+- Component commit: `74af64d77f959c9452a0b4d6daac984de4b3cb35`.
+- Test commit / current branch head: `8af6ac9c760a6dc01e52a9782a088881e1105cae`.
+- Verification is pending for this exact head: GitHub Actions and Vercel Preview have not yet reported final results at checkpoint creation.
+- The previous run's CI and Preview records apply to the prior checkpoint head only; they are not evidence for this follow-up commit.
+- Browser-based visual QA for portrait, square, and wide real uploads remains outstanding.
+- No Production resources, database, Storage, deployment aliases, secrets, billing, or customer/vendor communications were changed.
