@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 type StoreBannerVariant = "card" | "store" | "preview";
 
 type StoreBannerDisplayProps = {
@@ -24,22 +26,22 @@ export function StoreBannerDisplay({
   className = "",
   fallbackText,
 }: StoreBannerDisplayProps) {
+  const [imageFailed, setImageFailed] = useState(false);
   const hasImage = typeof src === "string" && src.trim().length > 0;
+  const showImage = hasImage && !imageFailed;
 
   return (
     <div
       className={`relative flex w-full items-center justify-center overflow-hidden ${bannerBackground} ${variantClasses[variant]} ${className}`}
     >
-      {hasImage ? (
+      {showImage ? (
         <img
           src={src}
           alt={alt}
           loading={variant === "card" ? "lazy" : "eager"}
           decoding="async"
           className="relative z-[1] h-full w-full object-contain px-2 py-1.5 drop-shadow-sm"
-          onError={(event) => {
-            event.currentTarget.style.display = "none";
-          }}
+          onError={() => setImageFailed(true)}
         />
       ) : fallbackText ? (
         <span className="relative z-[1] px-3 text-center text-[9px] font-bold tracking-[.18em] text-white/75">
