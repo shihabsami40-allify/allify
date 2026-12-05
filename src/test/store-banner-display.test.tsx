@@ -43,11 +43,11 @@ describe("StoreBannerDisplay", () => {
       />,
     );
 
-    expect(screen.getByText("ব্যানার নেই")).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent("ব্যানার নেই");
     expect(screen.queryByRole("img")).not.toBeInTheDocument();
   });
 
-  it("shows the fallback when an uploaded banner fails to load", () => {
+  it("announces the fallback when an uploaded banner fails to load", () => {
     render(
       <StoreBannerDisplay
         src="/unavailable-banner.webp"
@@ -59,7 +59,7 @@ describe("StoreBannerDisplay", () => {
 
     fireEvent.error(screen.getByRole("img", { name: "দোকানের ব্যানার" }));
 
-    expect(screen.getByText("ব্যানার লোড হয়নি")).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent("ব্যানার লোড হয়নি");
     expect(screen.queryByRole("img")).not.toBeInTheDocument();
   });
 
