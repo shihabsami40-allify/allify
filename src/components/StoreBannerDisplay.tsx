@@ -44,7 +44,11 @@ export function StoreBannerDisplay({
           onError={() => setImageFailed(true)}
         />
       ) : fallbackText ? (
-        <span className="relative z-[1] px-3 text-center text-[9px] font-bold tracking-[.18em] text-white/75">
+        <span
+          role="status"
+          aria-live="polite"
+          className="relative z-[1] px-3 text-center text-[9px] font-bold tracking-[.18em] text-white/75"
+        >
           {fallbackText}
         </span>
       ) : null}
