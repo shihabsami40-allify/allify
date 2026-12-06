@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 type StoreBannerVariant = "card" | "store" | "preview";
 
@@ -28,6 +28,11 @@ export function StoreBannerDisplay({
 }: StoreBannerDisplayProps) {
   const [imageFailed, setImageFailed] = useState(false);
   const hasImage = typeof src === "string" && src.trim().length > 0;
+
+  useEffect(() => {
+    setImageFailed(false);
+  }, [src]);
+
   const showImage = hasImage && !imageFailed;
 
   return (
