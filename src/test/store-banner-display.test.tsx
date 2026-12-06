@@ -63,6 +63,35 @@ describe("StoreBannerDisplay", () => {
     expect(screen.queryByRole("img")).not.toBeInTheDocument();
   });
 
+  it("retries with a new banner source after the previous image failed", () => {
+    const { rerender } = render(
+      <StoreBannerDisplay
+        src="/unavailable-banner.webp"
+        alt="দোকানের ব্যানার"
+        variant="preview"
+        fallbackText="ব্যানার লোড হয়নি"
+      />,
+    );
+
+    fireEvent.error(screen.getByRole("img", { name: "দোকানের ব্যানার" }));
+    expect(screen.getByRole("status")).toHaveTextContent("ব্যানার লোড হয়নি");
+
+    rerender(
+      <StoreBannerDisplay
+        src="/replacement-banner.webp"
+        alt="দোকানের ব্যানার"
+        variant="preview"
+        fallbackText="ব্যানার লোড হয়নি"
+      />,
+    );
+
+    expect(screen.getByRole("img", { name: "দোকানের ব্যানার" })).toHaveAttribute(
+      "src",
+      "/replacement-banner.webp",
+    );
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+  });
+
   it("keeps the dashboard preview bounded and displays the complete image", () => {
     render(
       <StoreBannerDisplay
