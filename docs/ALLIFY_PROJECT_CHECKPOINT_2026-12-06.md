@@ -51,3 +51,16 @@ Updated: 2026-12-06 (Bangladesh time)
 - No Production deployment/alias change or PR merge.
 - No credential or secret created, exposed, or recorded.
 - Continue safe repository-only work while Production-specific prerequisites remain blocked.
+
+
+## Follow-up verification — 2026-12-07
+
+- Fresh repository metadata confirms default branch `main`; PR #3 is CLOSED and MERGED (merged 2026-11-24).
+- PR #126 remains OPEN, DRAFT, unmerged, and mergeable. Its current head is exactly `440b55eccd769d4df461c31dd7964880acc125e0`; base SHA remains `4dc4860b4dfbee79d90e2d039f0d83f20705acd8`. The PR reports 14 commits and 8 changed files.
+- Exact PR-head GitHub Actions run `47599449354` completed with conclusion SUCCESS.
+- Vercel deployment `dpl_3XT9HoKS7Zt2hHZAEaAPbVB2HSAx` is READY and its Git metadata identifies the exact same source SHA `440b55eccd769d4df461c31dd7964880acc125e0`: https://allify-chattogram-jioqkyauh-allify.vercel.app
+- The test commit `c5c77babf209cccf61455ea170a1f1e18c0786c8` also has a READY Preview: https://allify-chattogram-557xnvgz2-allify.vercel.app. The component commit `15967b972542659a14d5be024db5e6154fcc31fe` has a READY Preview: https://allify-chattogram-1wg44h5in-allify.vercel.app.
+- A fresh read of the checkpoint from `main` returned NOT_FOUND; this is not evidence that the branch checkpoint is absent. The checkpoint exists on the PR branch.
+- Interactive browser QA, fresh Main-head discovery/branch comparison, PR #123 reconciliation, and buyer/seller/admin E2E remain outstanding.
+- Production Supabase ref `htsvvotamlxlkncksssq` remains inaccessible through the authorized connector. No substitute project was treated as Production.
+- No Production database/Storage write, migration, backup/restore, deployment/alias change, PR merge, billing change, or credential/secret operation was performed.
