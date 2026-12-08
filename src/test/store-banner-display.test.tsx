@@ -92,6 +92,31 @@ describe("StoreBannerDisplay", () => {
     expect(screen.queryByRole("status")).not.toBeInTheDocument();
   });
 
+  it("shows the fallback when a previously failed banner is removed", () => {
+    const { rerender } = render(
+      <StoreBannerDisplay
+        src="/unavailable-banner.webp"
+        alt="দোকানের ব্যানার"
+        variant="preview"
+        fallbackText="ব্যানার লোড হয়নি"
+      />,
+    );
+
+    fireEvent.error(screen.getByRole("img", { name: "দোকানের ব্যানার" }));
+
+    rerender(
+      <StoreBannerDisplay
+        src={null}
+        alt="দোকানের ব্যানার"
+        variant="preview"
+        fallbackText="ব্যানার নেই"
+      />,
+    );
+
+    expect(screen.getByRole("status")).toHaveTextContent("ব্যানার নেই");
+    expect(screen.queryByRole("img")).not.toBeInTheDocument();
+  });
+
   it("keeps the dashboard preview bounded and displays the complete image", () => {
     render(
       <StoreBannerDisplay
