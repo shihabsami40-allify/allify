@@ -1,5 +1,3 @@
-import { useEffect, useState } from "react";
-
 type StoreBannerVariant = "card" | "store" | "preview";
 
 type StoreBannerDisplayProps = {
@@ -26,13 +24,9 @@ export function StoreBannerDisplay({
   className = "",
   fallbackText,
 }: StoreBannerDisplayProps) {
-  const [imageFailed, setImageFailed] = useState(false);
+  const [failedSource, setFailedSource] = useState<string | null>(null);
   const hasImage = typeof src === "string" && src.trim().length > 0;
-
-  useEffect(() => {
-    setImageFailed(false);
-  }, [src]);
-
+  const imageFailed = hasImage && failedSource === src;
   const showImage = hasImage && !imageFailed;
 
   return (
@@ -46,7 +40,7 @@ export function StoreBannerDisplay({
           loading={variant === "card" ? "lazy" : "eager"}
           decoding="async"
           className="relative z-[1] h-full w-full object-contain px-2 py-1.5 drop-shadow-sm"
-          onError={() => setImageFailed(true)}
+          onError={() => setFailedSource(src ?? null)}
         />
       ) : fallbackText ? (
         <span
