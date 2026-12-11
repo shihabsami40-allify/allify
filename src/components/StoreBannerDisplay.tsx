@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 type StoreBannerVariant = "card" | "store" | "preview";
 
 type StoreBannerDisplayProps = {
