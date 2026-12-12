@@ -3,8 +3,18 @@ export function canPurchaseProduct(product: {
   stock: number;
   seller_stores?: { is_demo?: boolean } | null;
 }): boolean {
+  const sellerStore = product.seller_stores;
+  const validStoreShape =
+    sellerStore == null ||
+    (typeof sellerStore === "object" &&
+      !Array.isArray(sellerStore) &&
+      (sellerStore.is_demo === undefined || typeof sellerStore.is_demo === "boolean"));
+
   return (
-    product.seller_stores?.is_demo !== true && Number.isInteger(product.stock) && product.stock > 0
+    validStoreShape &&
+    sellerStore?.is_demo !== true &&
+    Number.isInteger(product.stock) &&
+    product.stock > 0
   );
 }
 
