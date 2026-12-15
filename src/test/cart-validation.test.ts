@@ -108,7 +108,17 @@ describe("canPurchaseProduct", () => {
     expect(canPurchaseProduct({ stock: 1.5 })).toBe(false);
   });
 
-  it.each([{ is_demo: "false" }, []])("blocks malformed seller-store metadata", (seller_stores) => {
-    expect(canPurchaseProduct({ stock: 3, seller_stores })).toBe(false);
-  });
+  it.each([Number.NaN, Number.POSITIVE_INFINITY, -1])(
+    "blocks non-finite or negative stock values",
+    (stock) => {
+      expect(canPurchaseProduct({ stock })).toBe(false);
+    },
+  );
+
+  it.each([{ is_demo: "false" }, []])(
+    "blocks malformed seller-store metadata",
+    (seller_stores) => {
+      expect(canPurchaseProduct({ stock: 3, seller_stores })).toBe(false);
+    },
+  );
 });
