@@ -5,7 +5,7 @@
 - Default branch: `main`; latest verified main commit: `4dc4860b4dfbee79d90e2d039f0d83f20705acd8`.
 - PR #3: CLOSED and MERGED (live GitHub metadata confirms merged=true; merged 2026-11-24).
 - PR #126: OPEN, DRAFT, unmerged; branch `fix/store-banner-full-visibility-2026-12-02`.
-- Exact PR #126 head after this run's fix: `4df4726124013a56f6cddb3630f20f3e1e672036`; 31 commits, 18 changed files; mergeable=false at latest live read. Do not merge.
+- Exact PR #126 head: `4df4726124013a56f6cddb3630f20f3e1e672036`; 31 commits, 18 changed files; mergeable=false at latest live read. Do not merge.
 
 ## Work completed this run
 - Inspected the previous checkpoint and verified the actual PR head rather than relying on stale checkpoint metadata.
@@ -13,10 +13,10 @@
 - Exact failure: ESLint/Prettier in `src/test/cart-validation.test.ts` lines 118-122; build and tests were skipped.
 - Corrected only the Prettier formatting in that test file.
 - Fix commit: `4df4726124013a56f6cddb3630f20f3e1e672036`.
-- No GitHub Actions run or combined status was returned yet for the exact fix commit at checkpoint time.
-- The previous exact-head Preview for `a6719ad08257dac71c1d8917dee9f9a5ad919119` is READY: deployment `dpl_6e1GuSUy4FXyrbkTkTXfAaVVhDL4`, URL https://allify-chattogram-mre096n1c-allify.vercel.app.
-- Vercel deployment list confirms prior Cart test commit `d38045d1818300273ea8ca7f301fee0e894bec96` is READY at https://allify-chattogram-b50zpy9w7-allify.vercel.app.
-- No deployment for exact fix commit `4df4726` was present in the queried deployment list yet.
+- Exact fix commit currently has no GitHub Actions workflow run or combined status returned yet.
+- Exact fix commit Vercel Preview is BUILDING: deployment `dpl_7PwJmAMr365QeYnqYA43DJxX7Cvm`, URL https://allify-chattogram-eovvbqcjf-allify.vercel.app.
+- Previous exact-head Preview for `a6719ad08257dac71c1d8917dee9f9a5ad919119` is READY: deployment `dpl_6e1GuSUy4FXyrbkTkTXfAaVVhDL4`, URL https://allify-chattogram-mre096n1c-allify.vercel.app.
+- Prior Cart test commit `d38045d1818300273ea8ca7f301fee0e894bec96` is READY at https://allify-chattogram-b50zpy9w7-allify.vercel.app.
 
 ## Remaining engineering and QA
 1. Verify exact-head CI and Vercel Preview for `4df4726`; confirm ESLint, build and Vitest.
