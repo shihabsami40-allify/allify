@@ -115,10 +115,7 @@ describe("canPurchaseProduct", () => {
     },
   );
 
-  it.each([{ is_demo: "false" }, []])(
-    "blocks malformed seller-store metadata",
-    (seller_stores) => {
-      expect(canPurchaseProduct({ stock: 3, seller_stores })).toBe(false);
-    },
-  );
+  it.each([{ is_demo: "false" }, []])("blocks malformed seller-store metadata", (seller_stores) => {
+    expect(canPurchaseProduct({ stock: 3, seller_stores })).toBe(false);
+  });
 });
