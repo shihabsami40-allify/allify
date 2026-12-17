@@ -38,6 +38,16 @@ describe("sanitizeStoredCart", () => {
     ).toEqual([]);
   });
 
+  it("drops cart snapshots with zero, negative or non-finite prices", () => {
+    expect(
+      sanitizeStoredCart([
+        { product: product({ price: 0 }), quantity: 1 },
+        { product: product({ price: -1 }), quantity: 1 },
+        { product: product({ price: Number.POSITIVE_INFINITY }), quantity: 1 },
+      ]),
+    ).toEqual([]);
+  });
+
   it("drops non-integer, non-positive, over-limit and over-stock quantities", () => {
     expect(
       sanitizeStoredCart([
