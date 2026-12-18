@@ -3,7 +3,7 @@
 ## Repository state verified
 - Repository: https://github.com/shihabsami40-allify/allify
 - PR #3: closed and merged (live GitHub metadata: merged=true; merged 2026-11-24).
-- PR #126: open, draft, unmerged; branch `fix/store-banner-full-visibility-2026-12-02`; latest code head `68bf423812adefeec1a5619ce23fb9d525ebb74c`; 36 commits; live mergeable=false at final read.
+- PR #126: open, draft, unmerged; branch `fix/store-banner-full-visibility-2026-12-02`; latest code head `68bf423812adefeec1a5619ce23fb9d525ebb74c`, followed by checkpoint head `f3c938b671d787dbd7c39ddc93d320857482da8d`; 37 commits; live mergeable=false at final read.
 - PR #123: open, draft, unmerged; separate catalog performance work remains pending source reconciliation.
 - Main SHA last independently confirmed in prior checkpoint and PR metadata: `4dc4860b4dfbee79d90e2d039f0d83f20705acd8`. No newer main ref was returned by this run's available branch search (pagination still has more branches).
 
