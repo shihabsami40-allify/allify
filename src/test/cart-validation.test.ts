@@ -48,6 +48,17 @@ describe("sanitizeStoredCart", () => {
     ).toEqual([]);
   });
 
+  it("rejects malformed price types and all non-finite numeric values", () => {
+    expect(
+      sanitizeStoredCart([
+        { product: product({ price: Number.NaN }), quantity: 1 },
+        { product: product({ price: Number.NEGATIVE_INFINITY }), quantity: 1 },
+        { product: product({ price: "850" }), quantity: 1 },
+        { product: product({ price: null }), quantity: 1 },
+      ]),
+    ).toEqual([]);
+  });
+
   it("drops non-integer, non-positive, over-limit and over-stock quantities", () => {
     expect(
       sanitizeStoredCart([
