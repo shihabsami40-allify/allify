@@ -40,3 +40,16 @@
 - Repository-only source and test changes plus this checkpoint.
 - No Production database/Storage writes, migrations, security changes, backup/restore, Production deployment/alias changes, PR merges, billing changes, credential/secret creation or publication, or external customer/vendor contact.
 - No credentials or secrets recorded.
+
+## Follow-up verification — 2026-12-20
+
+- Re-read live PR #126 metadata: OPEN, DRAFT, unmerged; head is `9ccebd08a0a78df8c11b92465f5333e29ebd06f0`, base is `4dc4860b4dfbee79d90e2d039f0d83f20705acd8`. PR #3 remains merged according to live metadata.
+- Exact current PR-head GitHub Actions lookup (event: `pull_request`) returned run [50433415634](https://github.com/shihabsami40-allify/allify/actions/runs/50433415634), completed SUCCESS for the queried head `9ccebd08a0a78df8c11b92465f5333e29ebd06f0`.
+- Exact-head combined status reports Vercel `success`: [Vercel deployment/status](https://vercel.com/allify/allify-chattogram/4Tm3zNUDCpAsDne1yF6jPAfkjHxh).
+- The Vercel deployment-list connector returned zero records without an authorized team/project selector; therefore this checkpoint records the GitHub commit status target only and does not infer a Preview URL or claim interactive browser QA.
+- Re-inspected `src/components/StoreBannerDisplay.tsx` and its tests: failed-image fallback, replacement-source retry, removal fallback, bounded responsive frame and lazy/eager loading already have regression coverage at this head.
+- Re-inspected `src/lib/order-transitions.ts` and `src/test/order-transitions.test.ts`: own-property guarding and regression cases for `constructor`, `toString`, and `__proto__` are present.
+- No additional application-code change was justified by this read-only review; avoid duplicating existing tests or making speculative edits.
+- Outstanding: real mobile/desktop visual QA, buyer checkout/order lifecycle E2E, seller/admin E2E, PR #123 source reconciliation, and authorized Cloudflare log diagnosis.
+- Production Supabase ref `htsvvotamlxlkncksssq` remains inaccessible to the current connector identity; no substitute project was used. No verified restorable Production database + Storage backup is available.
+- Safety: documentation-only update; no Production data, deployment alias, PR merge, billing, credentials, secrets, or external communications changed.
