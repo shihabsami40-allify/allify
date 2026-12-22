@@ -11,7 +11,7 @@
 ## Exact-head verification for 2026-12-21 checkpoint
 - GitHub Actions run [50713793944](https://github.com/shihabsami40-allify/allify/actions/runs/50713793944), head `6925980afed209637c717b90c1996ccda09a5825`, completed SUCCESS.
 - Verified steps: dependency installation, ESLint, application build, and tests all passed.
-- Vercel Preview deployment [dpl_6N5BinvJnUT6Jh26c9CFR3tgQB4X](https://vercel.com/allify/allify-chattogram/6N5BinvJnUT6CFR3tgQB4X) is READY for the exact head: https://allify-chattogram-blic9o7zg-allify.vercel.app
+- Vercel Preview deployment [dpl_6N5BinvJnUT6Jh26c9CFR3tgQB4X](https://vercel.com/allify/allify-chattogram/6N5BinvJnUT6Jh26c9CFR3tgQB4X) is READY for the exact head: https://allify-chattogram-blic9o7zg-allify.vercel.app
 - This is a Preview deployment, not a Production alias change or interactive browser QA.
 - Two Cloudflare Worker checks were recorded as failures on the 2026-12-21 checkpoint head: [allify](https://github.com/shihabsami40-allify/allify/runs/156048083888) and [allifychattogram](https://github.com/shihabsami40-allify/allify/runs/156047922659). Detailed logs remain unavailable through the authorized GitHub fetch route; no root cause is inferred.
 
