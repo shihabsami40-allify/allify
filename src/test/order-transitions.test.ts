@@ -27,6 +27,9 @@ describe("canTransitionOrderItemStatus", () => {
     ["cancelled", "pending"],
     ["cancelled", "confirmed"],
     ["unknown", "pending"],
+    ["constructor", "pending"],
+    ["toString", "pending"],
+    ["__proto__", "pending"],
   ])("rejects %s -> %s", (current, next) => {
     expect(canTransitionOrderItemStatus(current, next)).toBe(false);
   });
