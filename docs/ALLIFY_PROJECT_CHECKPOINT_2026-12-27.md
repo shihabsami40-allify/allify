@@ -40,3 +40,12 @@ Updated: 2026-12-27 (Asia/Dhaka)
 - Repository-only documentation and read-only source review.
 - No Production DB/Storage writes, migrations, security changes, backup/restore, Production deployment/alias changes, PR merges, billing changes, credential/secret creation or publication, or external customer/vendor contact.
 - No credentials, secrets, tokens, or customer data recorded.
+
+
+## Post-commit verification — 2026-12-27
+- Security review commit: `f79347ac9aefd8db151daffd87b63ba8bf472817`.
+- Checkpoint commit: `0d9f5607b3954f6c81a966e59477c633a8ea76f3`; candidate branch now points to this SHA.
+- PR #126 remains OPEN and DRAFT; latest live metadata after the two documentation commits reports mergeable=false. Do not merge; inspect/reconcile if mergeability remains false.
+- No GitHub Actions run was returned for the exact new checkpoint SHA at verification time; combined commit status reports Vercel pending. Earlier parent SHA `8fd5f6aadbafd75155855e837a90d120927c03ac` had PR CI run `51883248902` SUCCESS.
+- Exact checkpoint-head Preview deployment `dpl_5MLC1Zt4cGshBQwuc7MDhtYcug1D` is BUILDING at last poll, URL https://allify-chattogram-mz9wjdzc3-allify.vercel.app. Build logs show the correct commit cloned and dependency install completed; Vite client build had started. Do not claim READY until confirmed.
+- Next run must recheck exact-head Actions and Vercel status, then continue with isolated deterministic tests or inspect checkout caller request-ID/retry handling.
