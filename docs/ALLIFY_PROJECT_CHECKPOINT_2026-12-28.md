@@ -53,3 +53,9 @@ Updated: 2026-12-28 (Asia/Dhaka)
 - Cloudflare detailed build logs require owner-authorized log export or connector access.
 - No Production DB/Storage writes, migrations, security changes, backup/restore, Production deployment/alias changes, PR merges, billing changes, credential/secret creation or publication, or external customer/vendor contact.
 - No credentials, secrets, tokens, or customer data recorded.
+
+
+## Follow-up commit after initial checkpoint
+- Test cleanup commit: `adea773641916f3ca6547af8500f62f3a7718277`; removed an unused Vitest import and formatted the new tests.
+- The latest candidate head is now `adea773641916f3ca6547af8500f62f3a7718277`.
+- Exact-head CI and Vercel Preview must be checked again for this final SHA; previous BUILDING/pending evidence for `fed2fbc...` does not establish the status of this later commit.
