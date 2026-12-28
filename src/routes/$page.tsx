@@ -12,6 +12,7 @@ import {
 import { getSellerApplicationSubmitError } from "@/lib/seller-application-error";
 import { getPasswordResetFeedback } from "@/lib/password-reset-feedback";
 import { sanitizeStoredCart } from "@/lib/cart-validation";
+import { clearCheckoutRequestId, getCheckoutRequestId } from "@/lib/checkout-request";
 import { AdminCatalogControls } from "@/components/AdminCatalogControls";
 import { SellerCategoryPicker } from "@/components/SellerCategoryPicker";
 import { StoreBannerDisplay } from "@/components/StoreBannerDisplay";
@@ -1267,18 +1268,18 @@ function MarketplacePage() {
     if (address.length<5 || address.length>300) { setError("সম্পূর্ণ ঠিকানা ৫ থেকে ৩০০ অক্ষরের মধ্যে লিখুন।"); return; }
     if (note.length>500) { setError("অতিরিক্ত নির্দেশনা সর্বোচ্চ ৫০০ অক্ষরের হতে পারবে।"); return; }
     const requestFingerprint=JSON.stringify({user:user.id,items:cart.map(x=>({product_id:x.product.id,quantity:x.quantity})),recipient,phone,area,address,note,save:form.save_address==="yes"});
-    if (!checkoutRequestRef.current || checkoutRequestRef.current.fingerprint!==requestFingerprint) {
-      checkoutRequestRef.current={fingerprint:requestFingerprint,id:crypto.randomUUID()};
-    }
     setBusy(true); setError(""); setMessage("");
     try {
+      const requestId = await getCheckoutRequestId(window.sessionStorage, requestFingerprint);
+      checkoutRequestRef.current={fingerprint:requestFingerprint,id:requestId};
       const {data,error} = await supabase.rpc("place_order", {
         p_items:cart.map(x=>({product_id:x.product.id,quantity:x.quantity})),
         p_recipient:recipient, p_phone:phone, p_area:area,
-        p_address:address, p_request_id:checkoutRequestRef.current.id,
+        p_address:address, p_request_id:requestId,
         p_note:note||null, p_save_address:form.save_address==="yes"
       });
       if (error) throw error;
+      clearCheckoutRequestId(window.sessionStorage, requestId);
       checkoutRequestRef.current=null;
       if (buyNowMode) {
         const raw=localStorage.getItem("allify-cart-before-buy-now");
