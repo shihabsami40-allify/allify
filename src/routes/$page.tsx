@@ -1270,7 +1270,9 @@ function MarketplacePage() {
     const requestFingerprint=JSON.stringify({user:user.id,items:cart.map(x=>({product_id:x.product.id,quantity:x.quantity})),recipient,phone,area,address,note,save:form.save_address==="yes"});
     setBusy(true); setError(""); setMessage("");
     try {
-      const requestId = await getCheckoutRequestId(window.sessionStorage, requestFingerprint);
+      const requestId = checkoutRequestRef.current?.fingerprint === requestFingerprint
+        ? checkoutRequestRef.current.id
+        : await getCheckoutRequestId(window.sessionStorage, requestFingerprint);
       checkoutRequestRef.current={fingerprint:requestFingerprint,id:requestId};
       const {data,error} = await supabase.rpc("place_order", {
         p_items:cart.map(x=>({product_id:x.product.id,quantity:x.quantity})),
