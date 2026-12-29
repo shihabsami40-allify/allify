@@ -70,4 +70,11 @@ describe("checkout request id persistence", () => {
     const id = await getCheckoutRequestId(storage, "checkout-a", () => "fresh-id", async (value) => value);
     expect(id).toBe("fresh-id");
   });
+  it("keeps checkout persistence disabled when Web Crypto hashing is unavailable", async () => {
+    const storage = createStorage();
+    const id = await getCheckoutRequestId(storage, "checkout-a", () => "memory-only-id", async () => null);
+    expect(id).toBe("memory-only-id");
+    expect(storage.getItem("allify-checkout-request-v1")).toBeNull();
+  });
+
 });
