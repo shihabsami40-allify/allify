@@ -3,6 +3,13 @@ const STORAGE_KEY = "allify-checkout-request-v1";
 type SessionStorageLike = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 type StoredRequest = { fingerprintHash: string; id: string };
 
+function createRequestId(): string {
+  const cryptoApi = globalThis.crypto;
+  if (typeof cryptoApi?.randomUUID === "function") return cryptoApi.randomUUID();
+  // Request IDs are idempotency identifiers, not authentication secrets.
+  return `checkout-${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
+}
+
 async function hashFingerprint(value: string): Promise<string | null> {
   try {
     if (!globalThis.crypto?.subtle) return null;
@@ -23,7 +30,7 @@ async function hashFingerprint(value: string): Promise<string | null> {
 export async function getCheckoutRequestId(
   storage: SessionStorageLike,
   fingerprint: string,
-  createId: () => string = () => globalThis.crypto.randomUUID(),
+  createId: () => string = createRequestId,
   fingerprintHash: (value: string) => Promise<string | null> = hashFingerprint,
 ): Promise<string> {
   const hash = await fingerprintHash(fingerprint);
