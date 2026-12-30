@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { clearCheckoutRequestId, getCheckoutRequestId } from "@/lib/checkout-request";
 
@@ -39,7 +39,7 @@ describe("checkout request id persistence", () => {
 
   it("does not clear a newer checkout request when an older request completes", async () => {
     const storage = createStorage();
-    await getCheckoutRequestId(storage, "checkout-a", () => "request-a", async value => value);
+    await getCheckoutRequestId(storage, "checkout-a", () => "request-a", async (value) => value);
     await getCheckoutRequestId(storage, "checkout-b", () => "request-b", async (value) => value);
     clearCheckoutRequestId(storage, "request-a");
     const current = await getCheckoutRequestId(storage, "checkout-b", () => "unexpected", async (value) => value);
@@ -48,7 +48,7 @@ describe("checkout request id persistence", () => {
 
   it("clears the matching request after successful order creation", async () => {
     const storage = createStorage();
-    await getCheckoutRequestId(storage, "checkout-a", () => "request-a", async value => value);
+    await getCheckoutRequestId(storage, "checkout-a", () => "request-a", async (value) => value);
     clearCheckoutRequestId(storage, "request-a");
     const next = await getCheckoutRequestId(storage, "checkout-a", () => "request-b", async (value) => value);
     expect(next).toBe("request-b");
@@ -60,7 +60,7 @@ describe("checkout request id persistence", () => {
       setItem: () => { throw new Error("storage unavailable"); },
       removeItem: () => { throw new Error("storage unavailable"); },
     };
-    await expect(getCheckoutRequestId(storage, "checkout-a", () => "fallback-id", async value => value))
+    await expect(getCheckoutRequestId(storage, "checkout-a", () => "fallback-id", async (value) => value))
       .resolves.toBe("fallback-id");
   });
 
@@ -70,6 +70,7 @@ describe("checkout request id persistence", () => {
     const id = await getCheckoutRequestId(storage, "checkout-a", () => "fresh-id", async (value) => value);
     expect(id).toBe("fresh-id");
   });
+
   it("keeps checkout persistence disabled when Web Crypto hashing is unavailable", async () => {
     const storage = createStorage();
     const id = await getCheckoutRequestId(storage, "checkout-a", () => "memory-only-id", async () => null);
@@ -77,4 +78,13 @@ describe("checkout request id persistence", () => {
     expect(storage.getItem("allify-checkout-request-v1")).toBeNull();
   });
 
+  it("generates an id when the browser has no Web Crypto API", async () => {
+    vi.stubGlobal("crypto", undefined);
+    try {
+      const id = await getCheckoutRequestId(createStorage(), "checkout-a", undefined, async () => null);
+      expect(id).toMatch(/^checkout-[a-z0-9]+-[a-z0-9]+$/);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
 });
