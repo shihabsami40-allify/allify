@@ -38,6 +38,27 @@ describe("sanitizeStoredCart", () => {
     ).toEqual([]);
   });
 
+  it("drops cart snapshots with zero, negative or non-finite prices", () => {
+    expect(
+      sanitizeStoredCart([
+        { product: product({ price: 0 }), quantity: 1 },
+        { product: product({ price: -1 }), quantity: 1 },
+        { product: product({ price: Number.POSITIVE_INFINITY }), quantity: 1 },
+      ]),
+    ).toEqual([]);
+  });
+
+  it("rejects malformed price types and all non-finite numeric values", () => {
+    expect(
+      sanitizeStoredCart([
+        { product: product({ price: Number.NaN }), quantity: 1 },
+        { product: product({ price: Number.NEGATIVE_INFINITY }), quantity: 1 },
+        { product: product({ price: "850" }), quantity: 1 },
+        { product: product({ price: null }), quantity: 1 },
+      ]),
+    ).toEqual([]);
+  });
+
   it("drops non-integer, non-positive, over-limit and over-stock quantities", () => {
     expect(
       sanitizeStoredCart([
@@ -106,5 +127,16 @@ describe("canPurchaseProduct", () => {
   it("blocks products with no valid stock", () => {
     expect(canPurchaseProduct({ stock: 0 })).toBe(false);
     expect(canPurchaseProduct({ stock: 1.5 })).toBe(false);
+  });
+
+  it.each([Number.NaN, Number.POSITIVE_INFINITY, -1])(
+    "blocks non-finite or negative stock values",
+    (stock) => {
+      expect(canPurchaseProduct({ stock })).toBe(false);
+    },
+  );
+
+  it.each([{ is_demo: "false" }, []])("blocks malformed seller-store metadata", (seller_stores) => {
+    expect(canPurchaseProduct({ stock: 3, seller_stores })).toBe(false);
   });
 });
